@@ -37,6 +37,7 @@ export interface DiagnosticTest {
   shortCode?: string;
   category: TestCategorySlug;
   categoryLabel: string;
+  categories?: string[];
   description: string;
   price: number;
   discountedPrice?: number;

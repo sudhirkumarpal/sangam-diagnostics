@@ -48,7 +48,15 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Stay hydrated with plain water before sample draw."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "haematology",
+      "fever-infection",
+      "cancer-screening",
+      "child-special",
+      "allergy",
+      "anaemia"
+    ]
   },
   {
     "id": "test-lipid-profile",
@@ -81,7 +89,14 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Avoid high-fat meal and alcohol the evening prior to test."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "lipid-profile",
+      "heart-hypertension",
+      "alcoholism",
+      "smoking",
+      "stress"
+    ]
   },
   {
     "id": "test-lft",
@@ -117,7 +132,13 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Avoid alcohol for 24 hours."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "liver-function",
+      "alcoholism",
+      "senior-male",
+      "senior-female"
+    ]
   },
   {
     "id": "test-kft-egfr",
@@ -150,7 +171,14 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Avoid heavy red meat consumption right before test."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "kidney-function",
+      "diabetes-kidney",
+      "alcoholism",
+      "senior-male",
+      "senior-female"
+    ]
   },
   {
     "id": "test-thyroid-profile",
@@ -178,7 +206,15 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Inform technician if taking thyroid hormone replacement medication."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "thyroid",
+      "pregnancy-care",
+      "infertility",
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ]
   },
   {
     "id": "test-hba1c",
@@ -204,7 +240,14 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "No fasting required. Can be drawn at any time of day."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "diabetes",
+      "diabetes-kidney",
+      "senior-male",
+      "senior-female",
+      "smoking"
+    ]
   },
   {
     "id": "test-sugar-fasting",
@@ -230,7 +273,12 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Strict 8-10 hours overnight fasting required. Water is allowed."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "diabetes",
+      "diabetes-kidney",
+      "pregnancy-care"
+    ]
   },
   {
     "id": "test-vitamin-d",
@@ -255,7 +303,15 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "No fasting required."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "vitamins-minerals",
+      "joint-bone",
+      "child-special",
+      "senior-male",
+      "senior-female",
+      "female-special"
+    ]
   },
   {
     "id": "test-vitamin-b12",
@@ -281,7 +337,15 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Overnight fasting of 8 hours is recommended."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "vitamins-minerals",
+      "alcoholism",
+      "anaemia",
+      "senior-male",
+      "senior-female",
+      "stress"
+    ]
   },
   {
     "id": "test-urine-routine",
@@ -321,7 +385,13 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "Morning first sample preferred."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "urine-tests",
+      "diabetes-kidney",
+      "pregnancy-care",
+      "fever-infection"
+    ]
   },
   {
     "id": "test-serum-calcium",
@@ -346,7 +416,14 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "No strict fasting required, but avoid calcium supplements on the morning of test."
     ],
     "isPopular": true,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "vitamins-minerals",
+      "joint-bone",
+      "child-special",
+      "female-special",
+      "senior-female"
+    ]
   },
   {
     "id": "test-crp-quantitative",
@@ -371,781 +448,763 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
       "No fasting required."
     ],
     "isPopular": false,
-    "isActive": true
+    "isActive": true,
+    "categories": [
+      "fever-infection",
+      "joint-bone",
+      "heart-hypertension",
+      "senior-male",
+      "senior-female"
+    ]
   },
   {
-    "id": "test-meditest-1",
+    "id": "test-sg-1",
     "slug": "tsh-test-thyroid-stimulating-hormone",
-    "name": "TSH test - THYROID STIMULATING HORMONE",
-    "shortCode": "TT-",
+    "name": "TSH Test (Thyroid Stimulating Hormone)",
+    "shortCode": "TTT",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid",
+      "pregnancy-care",
+      "infertility",
+      "hormonal",
+      "female-special"
+    ],
+    "description": "Primary thyroid screening hormone produced by the pituitary gland to detect hypothyroidism and hyperthyroidism.",
     "price": 410,
-    "discountedPrice": 287,
+    "discountedPrice": 199,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Thyroid Stimulating Hormone (TSH)"
+      "TSH - Ultrasensitive"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Primary thyroid screening hormone produced by the pituitary gland to detect hypothyroidism and hyperthyroidism.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-2",
-    "slug": "thyroid-profile",
-    "name": "Thyroid Profile",
-    "shortCode": "TP",
-    "category": "thyroid",
-    "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
-    "price": 600,
-    "discountedPrice": 420,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 3,
-    "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
-    ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": true,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-3",
+    "id": "test-sg-2",
     "slug": "anti-thyroglobulin-antibody-anti-tg-atg",
     "name": "Anti Thyroglobulin Antibody - Anti TG - ATG",
     "shortCode": "ATA",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid"
+    ],
+    "description": "Evaluates autoimmune thyroid conditions such as Hashimoto's thyroiditis and Graves' disease.",
     "price": 1280,
-    "discountedPrice": 896,
+    "discountedPrice": 640,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
+      "Anti Thyroglobulin Antibody - Anti Tg"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Evaluates autoimmune thyroid conditions such as Hashimoto's thyroiditis and Graves' disease.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-4",
+    "id": "test-sg-3",
     "slug": "anti-tpo-anti-thyroid-peroxidase-antibody-ama",
     "name": "Anti TPO-Anti Thyroid Peroxidase Antibody-AMA",
-    "shortCode": "ATT",
+    "shortCode": "ATA",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid"
+    ],
+    "description": "Evaluates autoimmune thyroid conditions such as Hashimoto's thyroiditis and Graves' disease.",
     "price": 1560,
-    "discountedPrice": 1092,
+    "discountedPrice": 685,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
+      "Anti TPO-Anti Thyroid Peroxidase Antibody-AMA"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Evaluates autoimmune thyroid conditions such as Hashimoto's thyroiditis and Graves' disease.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-5",
+    "id": "test-sg-4",
     "slug": "anti-thyroid-antibodies-panel-anti-tg-anti-tpo",
     "name": "Anti Thyroid Antibodies Panel (Anti TG & Anti TPO)",
     "shortCode": "ATA",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid"
+    ],
+    "description": "Evaluates autoimmune thyroid conditions such as Hashimoto's thyroiditis and Graves' disease.",
     "price": 2999,
-    "discountedPrice": 2099,
+    "discountedPrice": 1299,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 2,
     "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
+      "Anti TPO",
+      "Anti Tg"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Evaluates autoimmune thyroid conditions such as Hashimoto's thyroiditis and Graves' disease.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-7",
+    "id": "test-sg-5",
     "slug": "free-thyroid-profile-ft3-ft4-tsh",
     "name": "Free Thyroid Profile - FT3 FT4 TSH",
     "shortCode": "FTP",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid"
+    ],
+    "description": "Primary thyroid screening hormone produced by the pituitary gland to detect hypothyroidism and hyperthyroidism.",
     "price": 999,
-    "discountedPrice": 699,
+    "discountedPrice": 430,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 3,
     "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
+      "FT3- Free Triodothyronine",
+      "FT4- Free Thyroxine",
+      "TSH- Ultrasensitive"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Primary thyroid screening hormone produced by the pituitary gland to detect hypothyroidism and hyperthyroidism.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-8",
+    "id": "test-sg-6",
     "slug": "thyroid-profile-advance",
     "name": "Thyroid Profile Advance",
     "shortCode": "TPA",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid"
+    ],
+    "description": "Accurate laboratory investigation for thyroid care screening, clinical evaluation, and diagnostic clarity.",
     "price": 2899,
-    "discountedPrice": 2029,
+    "discountedPrice": 1190,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 4,
     "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
+      "FT3, FT4, TSH",
+      "Anti TPO - Anti Thyroid Peroxidase Antibody"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Accurate laboratory investigation for thyroid care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-9",
+    "id": "test-sg-7",
     "slug": "thyroid-profile-comprehensive",
     "name": "Thyroid Profile, Comprehensive",
     "shortCode": "TPC",
     "category": "thyroid",
     "categoryLabel": "Thyroid Care",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "categories": [
+      "thyroid"
+    ],
+    "description": "Accurate laboratory investigation for thyroid care screening, clinical evaluation, and diagnostic clarity.",
     "price": 3599,
-    "discountedPrice": 2519,
+    "discountedPrice": 1690,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 5,
     "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
+      "FT3, FT4, TSH",
+      "Anti TPO - Anti Thyroid Peroxidase Antibody",
+      "Anti Tg - Anti Thyroglobulin Antibody"
     ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
+    "clinicalSignificance": "Accurate laboratory investigation for thyroid care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-10",
+    "id": "test-sg-8",
     "slug": "urine-protein-creatinine-ratio",
     "name": "Urine Protein Creatinine Ratio",
     "shortCode": "UPC",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 450,
-    "discountedPrice": 315,
+    "discountedPrice": 365,
     "sampleType": "Urine",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Urine Albumin",
-      "Urine Creatinine",
-      "Albumin-to-Creatinine Ratio (ACR)"
+      "Urine Protein Creatinine Ratio"
     ],
-    "clinicalSignificance": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-11",
+    "id": "test-sg-9",
     "slug": "glucose-challenge-test-gct-samples-fasting-and-2-hrs",
     "name": "Glucose Challenge Test GCT Samples (Fasting and 2 hrs)",
     "shortCode": "GCT",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "categories": [
+      "diabetes-kidney",
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 999,
-    "discountedPrice": 699,
-    "sampleType": "Blood (Fluoride Plasma)",
+    "discountedPrice": 599,
+    "sampleType": "Blood (Serum & Fluoride Plasma)",
     "tubeColor": "Grey / Sodium Fluoride",
     "fastingRequired": true,
-    "fastingHours": 8,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Plasma Glucose"
+      "Glucose Challenge Test GCT Fasting and 2 hrs"
     ],
-    "clinicalSignificance": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "Fasting of 8 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-12",
+    "id": "test-sg-10",
     "slug": "g6pd-quantitative",
     "name": "G6PD Quantitative",
     "shortCode": "GQ",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "categories": [
+      "diabetes-kidney",
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 830,
-    "discountedPrice": 581,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
+    "discountedPrice": 695,
+    "sampleType": "Blood (EDTA Whole Blood)",
+    "tubeColor": "Purple / EDTA",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "G6PD Quantitative"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-13",
+    "id": "test-sg-11",
     "slug": "procalcitonin",
     "name": "Procalcitonin",
     "shortCode": "P",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "categories": [
+      "diabetes-kidney",
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 2800,
-    "discountedPrice": 1960,
+    "discountedPrice": 1500,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Procalcitonin"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-14",
+    "id": "test-sg-12",
     "slug": "hepatitis-b-core-antigen-total-antibodies-anti-hbc-total",
     "name": "Hepatitis B core antigen-Total Antibodies -Anti HBc-Total",
     "shortCode": "HBC",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "diabetes-kidney",
+      "liver-function",
+      "pregnancy-care"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 1000,
-    "discountedPrice": 700,
+    "discountedPrice": 865,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "reportDeliveryHours": 24,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "Hepatitis B core antigen-Total Antibodies -Anti HBc-Total"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-15",
+    "id": "test-sg-13",
     "slug": "parietal-cell-antibody-acpa",
     "name": "Parietal Cell Antibody - ACPA",
     "shortCode": "PCA",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "categories": [
+      "diabetes-kidney",
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 2800,
-    "discountedPrice": 1960,
+    "discountedPrice": 1799,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Parietal Cell Antibody - ACPA"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-16",
+    "id": "test-sg-14",
     "slug": "acetyl-choline-receptor-antibody-achr-ab",
     "name": "Acetyl Choline Receptor Antibody - AChR Ab",
     "shortCode": "ACR",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "categories": [
+      "diabetes-kidney",
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 2800,
-    "discountedPrice": 1960,
+    "discountedPrice": 2065,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Acetyl Choline Receptor Antibody - AChR Ab"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating diabetes & kidney and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-17",
+    "id": "test-sg-15",
     "slug": "24-hour-urine-for-microalbumin",
     "name": "24 Hour Urine for Microalbumin",
     "shortCode": "2HU",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 550,
-    "discountedPrice": 385,
+    "discountedPrice": 295,
     "sampleType": "Urine",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Urine Albumin",
-      "Urine Creatinine",
-      "Albumin-to-Creatinine Ratio (ACR)"
+      "24 Hour Urine for Microalbumin"
     ],
-    "clinicalSignificance": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-18",
+    "id": "test-sg-16",
     "slug": "24-hour-urine-for-metanephrines",
-    "name": "24 HOUR URINE for METANEPHRINES",
+    "name": "24-Hour Urine for Metanephrines",
     "shortCode": "2HU",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 10500,
-    "discountedPrice": 7350,
+    "discountedPrice": 6595,
     "sampleType": "Urine",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "reportDeliveryHours": 96,
+    "parametersCount": 1,
     "parameters": [
-      "Physical Examination (Color, Appearance)",
-      "Chemical Analysis (Protein, Glucose, Ketones)",
-      "Microscopic Examination (RBCs, Pus Cells, Epithelial Cells, Casts, Crystals)"
+      "24 HOUR URINE for METANEPHRINES"
     ],
-    "clinicalSignificance": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-19",
+    "id": "test-sg-17",
     "slug": "urine-acr-microalbumin-creatinine-ratiourine",
     "name": "Urine ACR-Microalbumin Creatinine Ratio,Urine",
-    "shortCode": "UAC",
+    "shortCode": "UAM",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 550,
-    "discountedPrice": 385,
+    "discountedPrice": 365,
     "sampleType": "Urine",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Urine Albumin",
-      "Urine Creatinine",
-      "Albumin-to-Creatinine Ratio (ACR)"
+      "Urine ACR-Microalbumin Creatinine Ratio,Urine"
     ],
-    "clinicalSignificance": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-20",
+    "id": "test-sg-18",
     "slug": "full-body-checkup-panel-2-with-hba1c",
     "name": "Full Body Checkup Panel 2 with HbA1C",
     "shortCode": "FBC",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 2800,
-    "discountedPrice": 1960,
-    "sampleType": "Blood (EDTA Whole Blood)",
-    "tubeColor": "Purple / EDTA",
-    "fastingRequired": false,
+    "discountedPrice": 999,
+    "sampleType": "Blood (Serum)",
+    "tubeColor": "Yellow / SST",
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 85,
     "parameters": [
-      "HbA1c Glycated Hemoglobin",
-      "Estimated Average Glucose (eAG)"
+      "HbA1c , FBS, CBC",
+      "Calcium, Uric Acid, Protein",
+      "Vital Organs Check - Heart, Liver, Kidney",
+      "Thyroid Profile- T3 T4 TSH"
     ],
-    "clinicalSignificance": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-21",
+    "id": "test-sg-19",
     "slug": "diabetic-care-health-package-basic",
     "name": "Diabetic Care Health Package - Basic",
     "shortCode": "DCH",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 1999,
-    "discountedPrice": 1399,
-    "sampleType": "Blood (Fluoride Plasma)",
+    "discountedPrice": 799,
+    "sampleType": "Blood (Serum & Fluoride Plasma)",
     "tubeColor": "Grey / Sodium Fluoride",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 26,
     "parameters": [
-      "Plasma Glucose"
+      "HbA1C, Sugar (Fasting & PP)",
+      "Urea,Creatinine, Urine R/M",
+      "Cholesterol & Triglyceride"
     ],
-    "clinicalSignificance": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-22",
+    "id": "test-sg-20",
     "slug": "diabetic-care-health-package-advance",
     "name": "Diabetic Care Health Package- Advance",
     "shortCode": "DCH",
     "category": "diabetes-kidney",
     "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "categories": [
+      "diabetes-kidney"
+    ],
+    "description": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "price": 3250,
-    "discountedPrice": 2275,
-    "sampleType": "Blood (Fluoride Plasma)",
+    "discountedPrice": 1299,
+    "sampleType": "Blood (Serum & Fluoride Plasma)",
     "tubeColor": "Grey / Sodium Fluoride",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 87,
     "parameters": [
-      "Plasma Glucose"
+      "HbA1C, Sugar (Fasting & PP)",
+      "Insulin-Fasting",
+      "Microalbumin Creatinine Ratio",
+      "Heart, Liver, Kidney, Thyroid"
     ],
-    "clinicalSignificance": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
+    "clinicalSignificance": "Accurate laboratory investigation for diabetes & kidney care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
-    "isPopular": true,
+    "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-23",
-    "slug": "kft-test-kidney-function-test-or-rft-renal-function-test",
-    "name": "KFT Test (Kidney Function Test) or RFT (Renal Function Test)",
-    "shortCode": "KT(",
-    "category": "diabetes-kidney",
-    "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
-    "price": 780,
-    "discountedPrice": 546,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 6,
-    "parameters": [
-      "Blood Urea",
-      "Serum Creatinine",
-      "BUN",
-      "Serum Uric Acid",
-      "eGFR",
-      "Electrolytes (Sodium, Potassium, Chloride)"
-    ],
-    "clinicalSignificance": "Evaluates renal filtration capacity, glomerular function, and detects early signs of kidney damage.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": true,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-25",
-    "slug": "hba1c-glycated-hemoglobin-test",
-    "name": "HbA1c (Glycated hemoglobin) Test",
-    "shortCode": "H(H",
-    "category": "diabetes-kidney",
-    "categoryLabel": "Diabetes & Kidney Care",
-    "description": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
-    "price": 599,
-    "discountedPrice": 419,
-    "sampleType": "Blood (EDTA Whole Blood)",
-    "tubeColor": "Purple / EDTA",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 2,
-    "parameters": [
-      "HbA1c Glycated Hemoglobin",
-      "Estimated Average Glucose (eAG)"
-    ],
-    "clinicalSignificance": "Gold standard metric for diabetes mellitus diagnosis, monitoring glucose control over the past 3 months.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": true,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-26",
+    "id": "test-sg-21",
     "slug": "ldh-lactate-dehydrogenase",
-    "name": "LDH - LACTATE DEHYDROGENASE",
-    "shortCode": "L-L",
+    "name": "LDH (Lactate Dehydrogenase)",
+    "shortCode": "LLD",
     "category": "heart-hypertension",
     "categoryLabel": "Heart & Hypertension",
-    "description": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "categories": [
+      "heart-hypertension"
+    ],
+    "description": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "price": 415,
-    "discountedPrice": 291,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": true,
-    "fastingHours": 10,
-    "reportDeliveryHours": 12,
-    "parametersCount": 6,
-    "parameters": [
-      "Total Cholesterol",
-      "Triglycerides",
-      "HDL Cholesterol",
-      "LDL Cholesterol",
-      "VLDL Cholesterol",
-      "Chol/HDL Ratio"
-    ],
-    "clinicalSignificance": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
-    "preparationInstructions": [
-      "Fasting of 10 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-27",
-    "slug": "lipoprotein-a-lpa",
-    "name": "LIPOPROTEIN -A -LPA",
-    "shortCode": "L--",
-    "category": "heart-hypertension",
-    "categoryLabel": "Heart & Hypertension",
-    "description": "Diagnostic clinical profile for evaluating heart & hypertension and associated biological markers.",
-    "price": 920,
-    "discountedPrice": 644,
+    "discountedPrice": 350,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "LIPOPROTEIN -A -LPA"
+      "LDH (Lactate Dehydrogenase)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating heart & hypertension and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-28",
-    "slug": "meditest-advanced-cardiac-risk-profile",
-    "name": "MediTest Advanced Cardiac Risk Profile",
-    "shortCode": "MAC",
+    "id": "test-sg-22",
+    "slug": "lipoprotein-a-lpa",
+    "name": "Lipoprotein (a) [Lp(a)]",
+    "shortCode": "LAA",
     "category": "heart-hypertension",
     "categoryLabel": "Heart & Hypertension",
-    "description": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "categories": [
+      "heart-hypertension"
+    ],
+    "description": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
+    "price": 920,
+    "discountedPrice": 730,
+    "sampleType": "Blood (Serum)",
+    "tubeColor": "Yellow / SST",
+    "fastingRequired": false,
+    "reportDeliveryHours": 12,
+    "parametersCount": 1,
+    "parameters": [
+      "Lipoprotein (a) [Lp(a)]"
+    ],
+    "clinicalSignificance": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
+    "preparationInstructions": [
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
+    ],
+    "isPopular": false,
+    "isActive": true
+  },
+  {
+    "id": "test-sg-23",
+    "slug": "sangam-advanced-cardiac-risk-profile",
+    "name": "Sangam Advanced Cardiac Risk Profile",
+    "shortCode": "SAC",
+    "category": "heart-hypertension",
+    "categoryLabel": "Heart & Hypertension",
+    "categories": [
+      "heart-hypertension",
+      "smoking",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "price": 2700,
-    "discountedPrice": 1890,
+    "discountedPrice": 1899,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": true,
     "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 6,
+    "parametersCount": 5,
     "parameters": [
-      "Total Cholesterol",
-      "Triglycerides",
-      "HDL Cholesterol",
-      "LDL Cholesterol",
-      "VLDL Cholesterol",
-      "Chol/HDL Ratio"
+      "Apolipoprotein A1 ,B",
+      "Apolipoprotein A1 and Apolipoprotein B ratio",
+      "hsCRP , Lipoprotein"
     ],
-    "clinicalSignificance": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "clinicalSignificance": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "Fasting of 10 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-29",
+    "id": "test-sg-24",
     "slug": "cpk-mb-mass",
     "name": "CPK MB-Mass",
-    "shortCode": "CM",
+    "shortCode": "CMM",
     "category": "heart-hypertension",
     "categoryLabel": "Heart & Hypertension",
-    "description": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "categories": [
+      "heart-hypertension"
+    ],
+    "description": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "price": 999,
-    "discountedPrice": 699,
+    "discountedPrice": 430,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": true,
-    "fastingHours": 10,
+    "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 6,
+    "parametersCount": 1,
     "parameters": [
-      "Total Cholesterol",
-      "Triglycerides",
-      "HDL Cholesterol",
-      "LDL Cholesterol",
-      "VLDL Cholesterol",
-      "Chol/HDL Ratio"
+      "CPK MB-Mass"
     ],
-    "clinicalSignificance": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "clinicalSignificance": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "Fasting of 10 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-30",
+    "id": "test-sg-25",
     "slug": "aldolase",
     "name": "Aldolase",
     "shortCode": "A",
     "category": "heart-hypertension",
     "categoryLabel": "Heart & Hypertension",
-    "description": "Diagnostic clinical profile for evaluating heart & hypertension and associated biological markers.",
+    "categories": [
+      "heart-hypertension"
+    ],
+    "description": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "price": 999,
-    "discountedPrice": 699,
+    "discountedPrice": 970,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -1154,687 +1213,640 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Aldolase"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating heart & hypertension and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for heart & hypertension screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-31",
+    "id": "test-sg-26",
     "slug": "homocysteine-quantitative-serum",
     "name": "Homocysteine Quantitative, Serum",
     "shortCode": "HQS",
     "category": "heart-hypertension",
     "categoryLabel": "Heart & Hypertension",
-    "description": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "categories": [
+      "heart-hypertension"
+    ],
+    "description": "Independent amino acid risk marker for endothelial dysfunction, cardiovascular disease, and B-vitamin deficiency.",
     "price": 1299,
-    "discountedPrice": 909,
+    "discountedPrice": 630,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": true,
     "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 6,
+    "parametersCount": 1,
     "parameters": [
-      "Total Cholesterol",
-      "Triglycerides",
-      "HDL Cholesterol",
-      "LDL Cholesterol",
-      "VLDL Cholesterol",
-      "Chol/HDL Ratio"
+      "Homocysteine Quantitative, Serum"
     ],
-    "clinicalSignificance": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "clinicalSignificance": "Independent amino acid risk marker for endothelial dysfunction, cardiovascular disease, and B-vitamin deficiency.",
     "preparationInstructions": [
-      "Fasting of 10 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-32",
+    "id": "test-sg-27",
     "slug": "hscrp-c-reactive-protein-cardio",
     "name": "HsCRP-C-Reactive Protein, Cardio",
-    "shortCode": "HPC",
+    "shortCode": "HCR",
     "category": "heart-hypertension",
     "categoryLabel": "Heart & Hypertension",
-    "description": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "categories": [
+      "heart-hypertension"
+    ],
+    "description": "High-sensitivity C-reactive protein marker assessing vascular inflammation and cardiovascular risk.",
     "price": 999,
-    "discountedPrice": 699,
+    "discountedPrice": 470,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": true,
-    "fastingHours": 10,
+    "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 6,
+    "parametersCount": 1,
     "parameters": [
-      "Total Cholesterol",
-      "Triglycerides",
-      "HDL Cholesterol",
-      "LDL Cholesterol",
-      "VLDL Cholesterol",
-      "Chol/HDL Ratio"
+      "HsCRP-C-Reactive Protein, Cardio"
     ],
-    "clinicalSignificance": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
+    "clinicalSignificance": "High-sensitivity C-reactive protein marker assessing vascular inflammation and cardiovascular risk.",
     "preparationInstructions": [
-      "Fasting of 10 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-34",
+    "id": "test-sg-28",
     "slug": "dengue-ns1-antigen-elisa",
     "name": "Dengue NS1 Antigen ELISA",
     "shortCode": "DNA",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "price": 600,
-    "discountedPrice": 420,
+    "discountedPrice": 449,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "Dengue NS1 Antigen ELISA",
-      "Clinical Correlation"
+      "Dengue NS1 Antigen ELISA"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-35",
+    "id": "test-sg-29",
     "slug": "chikungunya-virus-antibody-rapid-igm",
     "name": "Chikungunya Virus Antibody Rapid IgM",
     "shortCode": "CVA",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 970,
-    "discountedPrice": 679,
+    "discountedPrice": 470,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "Chikungunya Virus Antibody Rapid IgM",
-      "Clinical Correlation"
+      "Chikungunya Virus Antibody Rapid"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-36",
-    "slug": "cbc-test",
-    "name": "CBC Test",
-    "shortCode": "CT",
-    "category": "fever-infection",
-    "categoryLabel": "Fever & Infection",
-    "description": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
-    "price": 299,
-    "discountedPrice": 209,
-    "sampleType": "Blood (EDTA Whole Blood)",
-    "tubeColor": "Purple / EDTA",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 15,
-    "parameters": [
-      "Hemoglobin",
-      "TLC (WBC)",
-      "Platelet Count",
-      "RBC Count",
-      "PCV",
-      "MCV",
-      "MCH",
-      "MCHC",
-      "RDW",
-      "Neutrophils",
-      "Lymphocytes",
-      "Monocytes",
-      "Eosinophils",
-      "Basophils",
-      "ESR"
-    ],
-    "clinicalSignificance": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-37",
+    "id": "test-sg-30",
     "slug": "fever-package-1",
     "name": "Fever Package 1",
     "shortCode": "FP1",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 1000,
-    "discountedPrice": 700,
+    "discountedPrice": 695,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 47,
     "parameters": [
-      "Fever Package 1",
-      "Clinical Correlation"
+      "Malaria Parasite , Widal",
+      "CBC, ESR & Urine R/M",
+      "SGPT, Bilirubin Total"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-38",
-    "slug": "meditest-fever-package-2",
-    "name": "MediTest Fever Package 2",
-    "shortCode": "MFP",
+    "id": "test-sg-31",
+    "slug": "sangam-fever-package-2",
+    "name": "Sangam Fever Package 2",
+    "shortCode": "SFP",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 1599,
-    "discountedPrice": 1119,
+    "discountedPrice": 999,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 46,
     "parameters": [
-      "MediTest Fever Package 2",
-      "Clinical Correlation"
+      "Sangam Fever Package 2"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-39",
+    "id": "test-sg-32",
     "slug": "fever-package-3-with-dengue-ns1-antigen",
     "name": "Fever Package 3 with Dengue NS1 Antigen",
     "shortCode": "FP3",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "price": 2599,
-    "discountedPrice": 1819,
+    "discountedPrice": 1299,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 47,
     "parameters": [
-      "Fever Package 3 with Dengue NS1 Antigen",
-      "Clinical Correlation"
+      "Fever Package 3 with Dengue NS1 Antigen"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-40",
+    "id": "test-sg-33",
     "slug": "fever-package-complete-care",
     "name": "Fever Package - Complete Care",
-    "shortCode": "FP-",
+    "shortCode": "FPC",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 3999,
-    "discountedPrice": 2799,
+    "discountedPrice": 1899,
+    "sampleType": "Blood (Serum)",
+    "tubeColor": "Yellow / SST",
+    "fastingRequired": false,
+    "reportDeliveryHours": 12,
+    "parametersCount": 64,
+    "parameters": [
+      "Fever Package - Complete Care"
+    ],
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
+    "preparationInstructions": [
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
+    ],
+    "isPopular": false,
+    "isActive": true
+  },
+  {
+    "id": "test-sg-34",
+    "slug": "typhi-dot-salmonella-typhi-igg-and-igm",
+    "name": "Typhi Dot (Salmonella Typhi-IgG and IgM)",
+    "shortCode": "TDS",
+    "category": "fever-infection",
+    "categoryLabel": "Fever & Infection",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
+    "price": 700,
+    "discountedPrice": 335,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 2,
     "parameters": [
-      "Fever Package - Complete Care",
-      "Clinical Correlation"
+      "Typhi Dot ( IgG and IgM)"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-41",
-    "slug": "typhi-dot-salmonella-typhi-igg-and-igm",
-    "name": "Typhi Dot (Salmonella Typhi-IgG and IgM)",
-    "shortCode": "TD(",
-    "category": "fever-infection",
-    "categoryLabel": "Fever & Infection",
-    "description": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
-    "price": 700,
-    "discountedPrice": 490,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 1,
-    "parameters": [
-      "Typhi Dot (Salmonella Typhi-IgG and IgM)"
-    ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-42",
+    "id": "test-sg-35",
     "slug": "esr-erythrocyte-sedimentation-rate",
     "name": "ESR- Erythrocyte Sedimentation Rate",
     "shortCode": "EES",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
+    "categories": [
+      "fever-infection",
+      "joint-bone"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 130,
-    "discountedPrice": 91,
+    "discountedPrice": 60,
     "sampleType": "Blood (EDTA Whole Blood)",
     "tubeColor": "Purple / EDTA",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 15,
+    "parametersCount": 1,
     "parameters": [
-      "Hemoglobin",
-      "TLC (WBC)",
-      "Platelet Count",
-      "RBC Count",
-      "PCV",
-      "MCV",
-      "MCH",
-      "MCHC",
-      "RDW",
-      "Neutrophils",
-      "Lymphocytes",
-      "Monocytes",
-      "Eosinophils",
-      "Basophils",
-      "ESR"
+      "ESR- Westergren"
     ],
-    "clinicalSignificance": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-43",
+    "id": "test-sg-36",
     "slug": "peripheral-blood-smear-examination-by-pathologist",
     "name": "Peripheral Blood Smear Examination by Pathologist",
     "shortCode": "PBS",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 140,
-    "discountedPrice": 98,
+    "discountedPrice": 95,
     "sampleType": "Blood (EDTA Whole Blood)",
     "tubeColor": "Purple / EDTA",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 15,
+    "parametersCount": 1,
     "parameters": [
-      "Hemoglobin",
-      "TLC (WBC)",
-      "Platelet Count",
-      "RBC Count",
-      "PCV",
-      "MCV",
-      "MCH",
-      "MCHC",
-      "RDW",
-      "Neutrophils",
-      "Lymphocytes",
-      "Monocytes",
-      "Eosinophils",
-      "Basophils",
-      "ESR"
+      "Peripheral Blood Smear- PBS"
     ],
-    "clinicalSignificance": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-44",
+    "id": "test-sg-37",
     "slug": "microfilaria-detection",
     "name": "Microfilaria Detection",
     "shortCode": "MD",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 500,
-    "discountedPrice": 350,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
+    "discountedPrice": 450,
+    "sampleType": "Blood (EDTA Whole Blood)",
+    "tubeColor": "Purple / EDTA",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Microfilaria Detection"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-45",
+    "id": "test-sg-38",
     "slug": "koh-preparation-for-fungus-sputum-koh-stain",
     "name": "KOH Preparation for Fungus - Sputum KOH Stain",
     "shortCode": "KPF",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 500,
-    "discountedPrice": 350,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
+    "discountedPrice": 290,
+    "sampleType": "Swab",
+    "tubeColor": "Sterile Container",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
-      "KOH Preparation for Fungus - Sputum KOH Stain"
+      "KOH for Fungus"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-46",
+    "id": "test-sg-39",
     "slug": "monospot-test",
     "name": "Monospot Test",
     "shortCode": "MT",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "price": 1990,
-    "discountedPrice": 1393,
+    "discountedPrice": 1290,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 72,
     "parametersCount": 1,
     "parameters": [
       "Monospot Test"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating fever & infection and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for fever & infection screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-47",
+    "id": "test-sg-40",
     "slug": "dengue-fever-profile-complete",
     "name": "Dengue Fever Profile- Complete",
     "shortCode": "DFP",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "price": 1798,
-    "discountedPrice": 1259,
+    "discountedPrice": 899,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 3,
     "parameters": [
-      "Dengue Fever Profile- Complete",
-      "Clinical Correlation"
+      "Dengue NS1 Antigen",
+      "Dengue IgG Antibodies",
+      "Dengue IgM Antibodies"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-48",
-    "slug": "dengue-fever-ns1-antigen-detection",
-    "name": "Dengue Fever NS1 Antigen Detection",
-    "shortCode": "DFN",
-    "category": "fever-infection",
-    "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
-    "price": 600,
-    "discountedPrice": 420,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 2,
-    "parameters": [
-      "Dengue Fever NS1 Antigen Detection",
-      "Clinical Correlation"
-    ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-49",
+    "id": "test-sg-41",
     "slug": "dengue-fever-profile-with-platelet-count",
     "name": "Dengue Fever Profile with Platelet count",
     "shortCode": "DFP",
     "category": "fever-infection",
     "categoryLabel": "Fever & Infection",
-    "description": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "categories": [
+      "fever-infection"
+    ],
+    "description": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "price": 1850,
-    "discountedPrice": 1295,
+    "discountedPrice": 949,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 4,
     "parameters": [
-      "Dengue Fever Profile with Platelet count",
-      "Clinical Correlation"
+      "Dengue NS1 Antigen",
+      "Dengue IgG and IgM",
+      "Platelet Count"
     ],
-    "clinicalSignificance": "Rapid serological detection of infectious pathogens causing acute febrile illness.",
+    "clinicalSignificance": "Rapid early detection of Dengue viral antigens and antibodies during acute fever episodes.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-50",
+    "id": "test-sg-42",
     "slug": "healthy-india-package-with-vitamin-d-and-b12-85-tests",
     "name": "Healthy India Package with Vitamin D and B12 @ 85 Tests",
     "shortCode": "HIP",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "vitamins-minerals",
+      "joint-bone",
+      "smoking",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 4800,
-    "discountedPrice": 3360,
+    "discountedPrice": 1399,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 85,
     "parameters": [
-      "Healthy India Package with Vitamin D and B12 @ 85 Tests"
+      "Vitamin D3 25(OH) Total and Vitamin B12",
+      "Calcium, Uric Acid & Protein",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-51",
+    "id": "test-sg-43",
     "slug": "full-body-with-immunity-check-comprehensive",
     "name": "Full Body with Immunity Check - Comprehensive",
     "shortCode": "FBW",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Diagnostic clinical profile for evaluating vitamins & minerals and associated biological markers.",
+    "categories": [
+      "vitamins-minerals",
+      "joint-bone",
+      "smoking",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 5999,
-    "discountedPrice": 4199,
+    "discountedPrice": 2499,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 89,
     "parameters": [
-      "Full Body with Immunity Check - Comprehensive"
+      "Vitamin D, B12, Immunoglobulin & Iron Profile",
+      "Calcium, Uric Acid & Protein",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating vitamins & minerals and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-52",
+    "id": "test-sg-44",
     "slug": "full-body-check-with-immunity-markers-advanced",
     "name": "Full Body Check with Immunity Markers- Advanced",
     "shortCode": "FBC",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Diagnostic clinical profile for evaluating vitamins & minerals and associated biological markers.",
+    "categories": [
+      "vitamins-minerals",
+      "joint-bone",
+      "smoking",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 4999,
-    "discountedPrice": 3499,
+    "discountedPrice": 1999,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 73,
     "parameters": [
-      "Full Body Check with Immunity Markers- Advanced"
+      "Vitamin D, Immunoglobulin IgG, IgM & IgA",
+      "Iron Profile, Liver, Kidney",
+      "Calcium, Uric Acid & Protein"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating vitamins & minerals and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-53",
-    "slug": "meditest-full-body-checkup-kids-special",
-    "name": "MediTest Full Body Checkup - Kids Special",
-    "shortCode": "MFB",
+    "id": "test-sg-45",
+    "slug": "sangam-full-body-checkup-kids-special",
+    "name": "Sangam Full Body Checkup - Kids Special",
+    "shortCode": "SFB",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Diagnostic clinical profile for evaluating vitamins & minerals and associated biological markers.",
+    "categories": [
+      "vitamins-minerals",
+      "child-special"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 4500,
-    "discountedPrice": 3150,
+    "discountedPrice": 1599,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 88,
     "parameters": [
-      "MediTest Full Body Checkup - Kids Special"
+      "Vitamin D, B12, & Iron Profile",
+      "Calcium ,PBS, & Ferritin",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating vitamins & minerals and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-54",
-    "slug": "vitamin-d3-test-vitamin-d25-oh-test",
-    "name": "Vitamin D3 Test / Vitamin  D25 OH Test",
-    "shortCode": "VDT",
-    "category": "vitamins-minerals",
-    "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "price": 1500,
-    "discountedPrice": 1050,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 1,
-    "parameters": [
-      "Vitamin D3 Test / Vitamin  D25 OH Test"
-    ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-55",
+    "id": "test-sg-46",
     "slug": "serum-folic-acid-folate-vitamin-b9",
     "name": "Serum Folic Acid - Folate ( Vitamin B9 )",
     "shortCode": "SFA",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "vitamins-minerals"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 1299,
-    "discountedPrice": 909,
+    "discountedPrice": 395,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -1843,780 +1855,663 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Serum Folic Acid - Folate ( Vitamin B9 )"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-56",
+    "id": "test-sg-47",
     "slug": "vitamin-d3-25-oh-and-b12-vitamin-profile",
     "name": "Vitamin D3 25 OH and B12 - Vitamin Profile",
     "shortCode": "VD2",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "vitamins-minerals",
+      "joint-bone"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 2500,
-    "discountedPrice": 1750,
+    "discountedPrice": 799,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 2,
     "parameters": [
-      "Vitamin D3 25 OH and B12 - Vitamin Profile"
+      "Vitamin D3 25 OH",
+      "Vitamin B12 Cyanocobalamin"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-57",
+    "id": "test-sg-48",
     "slug": "vitamin-e-tocopherol",
     "name": "Vitamin E-Tocopherol",
-    "shortCode": "VE",
+    "shortCode": "VET",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "vitamins-minerals"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 6999,
-    "discountedPrice": 4899,
+    "discountedPrice": 3890,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 120,
     "parametersCount": 1,
     "parameters": [
       "Vitamin E-Tocopherol"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-58",
-    "slug": "vitamin-b12-test",
-    "name": "Vitamin B12 Test",
-    "shortCode": "VBT",
-    "category": "vitamins-minerals",
-    "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "price": 1200,
-    "discountedPrice": 840,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 1,
-    "parameters": [
-      "Vitamin B12 Test"
-    ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-59",
-    "slug": "vitamin-d3-test-vitamin-d25-oh-test-in-gurgaon-gurugram",
-    "name": "Vitamin D3 Test / Vitamin  D25 OH Test in Gurgaon Gurugram",
-    "shortCode": "VDT",
-    "category": "vitamins-minerals",
-    "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "price": 1500,
-    "discountedPrice": 1050,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 1,
-    "parameters": [
-      "Vitamin D3 Test / Vitamin  D25 OH Test in Gurgaon Gurugram"
-    ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-60",
+    "id": "test-sg-49",
     "slug": "1-25-dihydroxy-vitamin-d3",
     "name": "1-25-Dihydroxy Vitamin D3",
-    "shortCode": "1VD",
+    "shortCode": "12D",
     "category": "vitamins-minerals",
     "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "vitamins-minerals"
+    ],
+    "description": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "price": 3000,
-    "discountedPrice": 2100,
+    "discountedPrice": 2970,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "1-25-Dihydroxy Vitamin D3"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Accurate laboratory investigation for vitamins & minerals screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-61",
-    "slug": "vitamin-d3-test-vitamin-d25-oh-test-in-chandigarh-tricity-punjab",
-    "name": "Vitamin D3 Test / Vitamin  D25 OH Test in Chandigarh Tricity Punjab",
-    "shortCode": "VDT",
-    "category": "vitamins-minerals",
-    "categoryLabel": "Vitamins & Minerals",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "price": 1500,
-    "discountedPrice": 1050,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 1,
-    "parameters": [
-      "Vitamin D3 Test / Vitamin  D25 OH Test in Chandigarh Tricity Punjab"
-    ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-62",
-    "slug": "meditest-full-body-screening-package-basic",
-    "name": "MediTest Full Body Screening Package - Basic",
-    "shortCode": "MFB",
+    "id": "test-sg-50",
+    "slug": "sangam-full-body-screening-package-basic",
+    "name": "Sangam Full Body Screening Package - Basic",
+    "shortCode": "SFB",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Diagnostic clinical profile for evaluating liver, jaundice & hepatitis and associated biological markers.",
+    "categories": [
+      "liver-function",
+      "alcoholism"
+    ],
+    "description": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "price": 1350,
-    "discountedPrice": 945,
+    "discountedPrice": 699,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 65,
     "parameters": [
-      "MediTest Full Body Screening Package - Basic"
+      "Kidney Function Tests",
+      "Complete Blood Count",
+      "Calcium, Uric Acid & Protein",
+      "Liver Function Tests",
+      "Electrolytes Profile"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating liver, jaundice & hepatitis and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-63",
+    "id": "test-sg-51",
     "slug": "advanced-liver-and-stomach-care",
     "name": "Advanced Liver and Stomach care",
     "shortCode": "ALA",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "liver-function"
+    ],
+    "description": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "price": 1299,
-    "discountedPrice": 909,
+    "discountedPrice": 699,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 14,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "Advanced Liver and Stomach care"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-65",
-    "slug": "lft-test-liver-function-test",
-    "name": "LFT Test - Liver Function Test",
-    "shortCode": "LT-",
+    "id": "test-sg-52",
+    "slug": "hbsag-hepatitis-b-surface-antigen",
+    "name": "HBsAg-Hepatitis B Surface Antigen",
+    "shortCode": "HHB",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
-    "price": 750,
-    "discountedPrice": 525,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 10,
-    "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+    "categories": [
+      "liver-function"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-66",
-    "slug": "hbsag-hepatitis-b-surface-antigen-in-delhi-ncr",
-    "name": "HBsAg-Hepatitis B Surface Antigen in Delhi NCR",
-    "shortCode": "HBS",
-    "category": "liver-function",
-    "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 495,
-    "discountedPrice": 347,
+    "discountedPrice": 299,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "HBsAg-Hepatitis B Surface Antigen"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-67",
+    "id": "test-sg-53",
     "slug": "hbsag-hepatitis-b-surface-antigen-clia-method",
     "name": "HBsAg-Hepatitis B Surface Antigen CLIA Method",
-    "shortCode": "HBS",
+    "shortCode": "HHB",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "liver-function"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 695,
-    "discountedPrice": 486,
+    "discountedPrice": 395,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "HBsAg-Hepatitis B Surface Antigen CLIA Method"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-68",
+    "id": "test-sg-54",
     "slug": "hepatitis-c-virus-total-antibodies-by-clia",
     "name": "Hepatitis C virus-Total Antibodies by CLIA",
     "shortCode": "HCV",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "liver-function"
+    ],
+    "description": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "price": 650,
-    "discountedPrice": 455,
+    "discountedPrice": 345,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "Hepatitis C virus-Total Antibodies by CLIA"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-69",
+    "id": "test-sg-55",
     "slug": "anti-hepatitis-a-virus-anti-hav-igm",
     "name": "Anti Hepatitis A Virus -Anti Hav-IgM",
     "shortCode": "AHA",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "liver-function"
+    ],
+    "description": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "price": 1500,
-    "discountedPrice": 1050,
+    "discountedPrice": 630,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "Anti Hepatitis A Virus -Anti Hav-IgM"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-70",
+    "id": "test-sg-56",
     "slug": "anti-hbc-anti-hepatitis-b-core-antigen-total",
     "name": "Anti HBc / Anti Hepatitis B Core Antigen - Total",
-    "shortCode": "AH/",
+    "shortCode": "AHA",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "liver-function"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 1100,
-    "discountedPrice": 770,
+    "discountedPrice": 730,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "Anti HBc / Anti Hepatitis B Core Antigen - Total"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-71",
+    "id": "test-sg-57",
     "slug": "anti-hepatitis-e-virus-anti-hev-igm",
     "name": "Anti Hepatitis E Virus-Anti HEV - IgM",
     "shortCode": "AHE",
     "category": "liver-function",
     "categoryLabel": "Liver, Jaundice & Hepatitis",
-    "description": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "categories": [
+      "liver-function"
+    ],
+    "description": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "price": 1600,
-    "discountedPrice": 1120,
+    "discountedPrice": 730,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 10,
+    "parametersCount": 1,
     "parameters": [
-      "Bilirubin Total",
-      "Bilirubin Direct",
-      "Bilirubin Indirect",
-      "SGOT (AST)",
-      "SGPT (ALT)",
-      "Alkaline Phosphatase (ALP)",
-      "Total Protein",
-      "Albumin",
-      "Globulin",
-      "A:G Ratio"
+      "Anti Hepatitis E Virus-Anti HEV - IgM"
     ],
-    "clinicalSignificance": "Evaluates hepatic integrity, biliary obstruction, drug-induced liver injury, and viral hepatitis.",
+    "clinicalSignificance": "Accurate laboratory investigation for liver, jaundice & hepatitis screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-72",
+    "id": "test-sg-58",
     "slug": "full-body-checkup-with-arthritis-care",
     "name": "Full Body Checkup with Arthritis Care",
     "shortCode": "FBC",
     "category": "joint-bone",
     "categoryLabel": "Joint Pain & Bone Health",
-    "description": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "categories": [
+      "joint-bone",
+      "senior-male",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for joint pain & bone health screening, clinical evaluation, and diagnostic clarity.",
     "price": 2350,
-    "discountedPrice": 1645,
+    "discountedPrice": 1099,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 84,
     "parameters": [
-      "Full Body Checkup with Arthritis Care"
+      "RA Factor, Calcium, Uric Acid, ALP & Phosphorous",
+      "CBC with ESR",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for joint pain & bone health screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-76",
-    "slug": "ra-factor-rheumatoid-factor-qualitative-arthritis",
-    "name": "RA Factor RHEUMATOID FACTOR (QUALITATIVE) - Arthritis",
-    "shortCode": "RFR",
+    "id": "test-sg-59",
+    "slug": "ra-factor-qualitative-rheumatoid-factor",
+    "name": "RA Factor Qualitative (Rheumatoid Factor)",
+    "shortCode": "RFQ",
     "category": "joint-bone",
     "categoryLabel": "Joint Pain & Bone Health",
-    "description": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "categories": [
+      "joint-bone",
+      "senior-male",
+      "senior-female"
+    ],
+    "description": "Detects rheumatoid factor autoantibodies to aid diagnosis of rheumatoid arthritis and autoimmune joint pain.",
     "price": 540,
-    "discountedPrice": 378,
+    "discountedPrice": 349,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "RA Factor RHEUMATOID FACTOR (QUALITATIVE) - Arthritis"
+      "RA Factor Qualitative (Rheumatoid Factor)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "clinicalSignificance": "Detects rheumatoid factor autoantibodies to aid diagnosis of rheumatoid arthritis and autoimmune joint pain.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-77",
-    "slug": "ra-factor-rheumatoid-factor-quantitative-arthritis",
-    "name": "RA Factor RHEUMATOID FACTOR (QUANTITATIVE) - Arthritis",
-    "shortCode": "RFR",
+    "id": "test-sg-60",
+    "slug": "ra-factor-quantitative-rheumatoid-factor",
+    "name": "RA Factor Quantitative (Rheumatoid Factor)",
+    "shortCode": "RFQ",
     "category": "joint-bone",
     "categoryLabel": "Joint Pain & Bone Health",
-    "description": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "categories": [
+      "joint-bone",
+      "senior-male",
+      "senior-female"
+    ],
+    "description": "Detects rheumatoid factor autoantibodies to aid diagnosis of rheumatoid arthritis and autoimmune joint pain.",
     "price": 490,
-    "discountedPrice": 343,
+    "discountedPrice": 349,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "RA Factor RHEUMATOID FACTOR (QUANTITATIVE) - Arthritis"
+      "RA Factor Quantitative (Rheumatoid Factor)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "clinicalSignificance": "Detects rheumatoid factor autoantibodies to aid diagnosis of rheumatoid arthritis and autoimmune joint pain.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-80",
+    "id": "test-sg-61",
     "slug": "full-body-checkup-panel-3",
     "name": "Full Body Checkup Panel 3",
     "shortCode": "FBC",
     "category": "joint-bone",
     "categoryLabel": "Joint Pain & Bone Health",
-    "description": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "categories": [
+      "joint-bone"
+    ],
+    "description": "Accurate laboratory investigation for joint pain & bone health screening, clinical evaluation, and diagnostic clarity.",
     "price": 4800,
-    "discountedPrice": 3360,
+    "discountedPrice": 1599,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 91,
     "parameters": [
-      "Full Body Checkup Panel 3"
+      "Vitamin D3 25 OH Total",
+      "Vitamin B12 Cyanocobalamin",
+      "Iron Profile & HbA1C"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for joint pain & bone health screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-82",
-    "slug": "crp-or-c-reactive-protein",
-    "name": "CRP or C-reactive protein",
-    "shortCode": "COC",
-    "category": "joint-bone",
-    "categoryLabel": "Joint Pain & Bone Health",
-    "description": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
-    "price": 599,
-    "discountedPrice": 419,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 1,
-    "parameters": [
-      "CRP or C-reactive protein"
-    ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating joint pain & bone health and associated biological markers.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-84",
+    "id": "test-sg-62",
     "slug": "stool-examinationoccult-blood",
     "name": "Stool Examination,Occult Blood",
     "shortCode": "SEB",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Accurate laboratory investigation for cancer screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 190,
-    "discountedPrice": 133,
+    "discountedPrice": 90,
     "sampleType": "Stool",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Physical Examination (Color, Appearance)",
-      "Chemical Analysis (Protein, Glucose, Ketones)",
-      "Microscopic Examination (RBCs, Pus Cells, Epithelial Cells, Casts, Crystals)"
+      "Occult Blood , Stool"
     ],
-    "clinicalSignificance": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "clinicalSignificance": "Accurate laboratory investigation for cancer screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-85",
+    "id": "test-sg-63",
     "slug": "stool-routine-and-microscopic",
     "name": "Stool Routine and Microscopic",
     "shortCode": "SRA",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Accurate laboratory investigation for cancer screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 140,
-    "discountedPrice": 98,
+    "discountedPrice": 89,
     "sampleType": "Stool",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 11,
     "parameters": [
-      "Physical Examination (Color, Appearance)",
-      "Chemical Analysis (Protein, Glucose, Ketones)",
-      "Microscopic Examination (RBCs, Pus Cells, Epithelial Cells, Casts, Crystals)"
+      "Stool Routine and Microscopic"
     ],
-    "clinicalSignificance": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "clinicalSignificance": "Accurate laboratory investigation for cancer screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-86",
+    "id": "test-sg-64",
     "slug": "psa-total-prostate-specific-antigen-total",
     "name": "PSA Total- Prostate Specific Antigen, Total",
     "shortCode": "PTP",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening",
+      "senior-male"
+    ],
+    "description": "Prostate-specific antigen screening marker for benign prostatic hyperplasia (BPH) and prostate cancer detection.",
     "price": 750,
-    "discountedPrice": 525,
+    "discountedPrice": 299,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "PSA Total- Prostate Specific Antigen, Total",
-      "Reference Cut-off Range"
+      "PSA Total- Prostate Specific Antigen, Total"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Prostate-specific antigen screening marker for benign prostatic hyperplasia (BPH) and prostate cancer detection.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-87",
+    "id": "test-sg-65",
     "slug": "psa-free-prostate-specific-antigen-free",
     "name": "PSA Free - Prostate Specific Antigen, Free",
-    "shortCode": "PF-",
+    "shortCode": "PFP",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Prostate-specific antigen screening marker for benign prostatic hyperplasia (BPH) and prostate cancer detection.",
     "price": 1050,
-    "discountedPrice": 735,
+    "discountedPrice": 630,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "PSA Free - Prostate Specific Antigen, Free",
-      "Reference Cut-off Range"
+      "PSA Free - Prostate Specific Antigen, Free"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Prostate-specific antigen screening marker for benign prostatic hyperplasia (BPH) and prostate cancer detection.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-88",
+    "id": "test-sg-66",
     "slug": "afp-alpha-fetoprotein-tumor-marker",
     "name": "AFP (Alpha Fetoprotein), Tumor Marker",
-    "shortCode": "A(F",
+    "shortCode": "AAF",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "price": 990,
-    "discountedPrice": 693,
+    "discountedPrice": 490,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 2,
     "parameters": [
-      "AFP (Alpha Fetoprotein), Tumor Marker",
-      "Reference Cut-off Range"
+      "Cancer Screening: Liver, Ovaries or Testicles",
+      "Non-cancerous: Cirrhosis and Hepatitis"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-89",
+    "id": "test-sg-67",
     "slug": "ca-125-ovarian-cancer-markerserum",
     "name": "CA 125 - Ovarian Cancer Marker,Serum",
-    "shortCode": "C1-",
+    "shortCode": "C1O",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening",
+      "senior-female"
+    ],
+    "description": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "price": 1600,
-    "discountedPrice": 1120,
+    "discountedPrice": 740,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "CA 125 - Ovarian Cancer Marker,Serum",
-      "Reference Cut-off Range"
+      "CA 125 - Ovarian Cancer Marker"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-90",
+    "id": "test-sg-68",
     "slug": "inhibin-b",
     "name": "Inhibin B",
     "shortCode": "IB",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Diagnostic clinical profile for evaluating cancer screening and associated biological markers.",
+    "categories": [
+      "cancer-screening",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for cancer screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 2600,
-    "discountedPrice": 1820,
+    "discountedPrice": 1970,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -2625,157 +2520,176 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Inhibin B"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating cancer screening and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for cancer screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-91",
+    "id": "test-sg-69",
     "slug": "cea-carcino-embryonic-antigen-serum",
     "name": "CEA - Carcino Embryonic Antigen, Serum",
-    "shortCode": "C-C",
+    "shortCode": "CCE",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "price": 960,
-    "discountedPrice": 672,
+    "discountedPrice": 490,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "CEA - Carcino Embryonic Antigen, Serum",
-      "Reference Cut-off Range"
+      "CEA-CARCINO EMBRYONIC ANTIGEN"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-92",
+    "id": "test-sg-70",
     "slug": "ca-153-breast-cancer-markerserum",
     "name": "CA 15.3- Breast Cancer Marker,Serum",
     "shortCode": "C1B",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "price": 1560,
-    "discountedPrice": 1092,
+    "discountedPrice": 670,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "reportDeliveryHours": 24,
+    "parametersCount": 1,
     "parameters": [
-      "CA 15.3- Breast Cancer Marker,Serum",
-      "Reference Cut-off Range"
+      "CA 15.3 - Breast Cancer Marker"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-93",
+    "id": "test-sg-71",
     "slug": "ca-199-pancreatic-cancer-markerserum",
     "name": "CA 19.9 - Pancreatic Cancer Marker,Serum",
-    "shortCode": "C1-",
+    "shortCode": "C1P",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "price": 1400,
-    "discountedPrice": 980,
+    "discountedPrice": 730,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "reportDeliveryHours": 24,
+    "parametersCount": 1,
     "parameters": [
-      "CA 19.9 - Pancreatic Cancer Marker,Serum",
-      "Reference Cut-off Range"
+      "CA 19.9 - Pancreatic Cancer Marker"
     ],
-    "clinicalSignificance": "Tumor-associated antigen marker assisting in oncological screening, staging, and therapeutic monitoring.",
+    "clinicalSignificance": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-94",
+    "id": "test-sg-72",
     "slug": "ca-724-gastric-cancer-markerserum",
     "name": "CA 72.4- Gastric Cancer Marker,Serum",
     "shortCode": "C7G",
     "category": "cancer-screening",
     "categoryLabel": "Cancer Screening",
-    "description": "Diagnostic clinical profile for evaluating cancer screening and associated biological markers.",
+    "categories": [
+      "cancer-screening"
+    ],
+    "description": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "price": 1900,
-    "discountedPrice": 1330,
+    "discountedPrice": 1190,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 96,
     "parametersCount": 1,
     "parameters": [
-      "CA 72.4- Gastric Cancer Marker,Serum"
+      "CA 72.4 GASTRIC CANCER MARKER"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating cancer screening and associated biological markers.",
+    "clinicalSignificance": "Oncological tumor biomarker panel aiding clinical screening, prognosis, and treatment follow-up.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-99",
+    "id": "test-sg-73",
     "slug": "aspergillus-igg",
     "name": "Aspergillus IgG",
     "shortCode": "AI",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "categories": [
+      "pregnancy-care",
+      "allergy"
+    ],
+    "description": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "price": 1600,
-    "discountedPrice": 1120,
+    "discountedPrice": 1590,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Aspergillus IgG"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-102",
+    "id": "test-sg-74",
     "slug": "serum-ferritin",
     "name": "Serum Ferritin",
     "shortCode": "SF",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "pregnancy-care",
+      "child-special",
+      "female-special",
+      "anaemia"
+    ],
+    "description": "Evaluates iron stores, serum iron availability, and deficiency anemia vs overload disorders.",
     "price": 1399,
-    "discountedPrice": 979,
+    "discountedPrice": 300,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -2784,24 +2698,28 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Serum Ferritin"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Evaluates iron stores, serum iron availability, and deficiency anemia vs overload disorders.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-103",
+    "id": "test-sg-75",
     "slug": "rubella-virus-german-measles-igm-avidity",
     "name": "Rubella Virus-German Measles -IgM Avidity",
-    "shortCode": "RVM",
+    "shortCode": "RVG",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "categories": [
+      "pregnancy-care",
+      "infertility"
+    ],
+    "description": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "price": 1569,
-    "discountedPrice": 1098,
+    "discountedPrice": 549,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -2810,80 +2728,87 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Rubella Virus-German Measles -IgM Avidity"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-106",
+    "id": "test-sg-76",
     "slug": "urine-culture-sensitivity",
     "name": "Urine Culture & Sensitivity",
-    "shortCode": "UC&",
+    "shortCode": "UCS",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "categories": [
+      "pregnancy-care",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "price": 700,
-    "discountedPrice": 490,
+    "discountedPrice": 390,
     "sampleType": "Urine",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Physical Examination (Color, Appearance)",
-      "Chemical Analysis (Protein, Glucose, Ketones)",
-      "Microscopic Examination (RBCs, Pus Cells, Epithelial Cells, Casts, Crystals)"
+      "Urine Culture & Sensitivity"
     ],
-    "clinicalSignificance": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "clinicalSignificance": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-107",
+    "id": "test-sg-77",
     "slug": "pregnancy-test-or-urine-pregnancy-test-upt",
     "name": "Pregnancy Test or Urine Pregnancy Test -UPT",
     "shortCode": "PTO",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "categories": [
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "price": 360,
-    "discountedPrice": 252,
+    "discountedPrice": 145,
     "sampleType": "Urine",
     "tubeColor": "Sterile Container",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 3,
+    "parametersCount": 1,
     "parameters": [
-      "Physical Examination (Color, Appearance)",
-      "Chemical Analysis (Protein, Glucose, Ketones)",
-      "Microscopic Examination (RBCs, Pus Cells, Epithelial Cells, Casts, Crystals)"
+      "Pregnancy Test or Urine Pregnancy Test -UPT"
     ],
-    "clinicalSignificance": "Screening for urinary tract infections, renal parenchymal diseases, gastrointestinal bleeding, and metabolic disorders.",
+    "clinicalSignificance": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-108",
+    "id": "test-sg-78",
     "slug": "progesterone-serum",
     "name": "Progesterone, Serum",
     "shortCode": "PS",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "categories": [
+      "pregnancy-care"
+    ],
+    "description": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "price": 799,
-    "discountedPrice": 559,
+    "discountedPrice": 395,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -2892,24 +2817,28 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Progesterone, Serum"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-109",
+    "id": "test-sg-79",
     "slug": "beta-hcg-total-quantitativematernal",
     "name": "Beta HCG Total- Quantitative,Maternal",
     "shortCode": "BHT",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "categories": [
+      "pregnancy-care",
+      "infertility"
+    ],
+    "description": "Quantitative measurement of human chorionic gonadotropin for early pregnancy confirmation and monitoring.",
     "price": 650,
-    "discountedPrice": 455,
+    "discountedPrice": 450,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -2918,24 +2847,28 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Beta HCG Total- Quantitative,Maternal"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "clinicalSignificance": "Quantitative measurement of human chorionic gonadotropin for early pregnancy confirmation and monitoring.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-110",
+    "id": "test-sg-80",
     "slug": "rubella-virus-german-measles-igg-antibodies",
     "name": "Rubella Virus-German Measles -IgG Antibodies",
-    "shortCode": "RVM",
+    "shortCode": "RVG",
     "category": "pregnancy-care",
     "categoryLabel": "Pregnancy Care",
-    "description": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "categories": [
+      "pregnancy-care",
+      "infertility"
+    ],
+    "description": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "price": 1260,
-    "discountedPrice": 882,
+    "discountedPrice": 340,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -2944,206 +2877,248 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Rubella Virus-German Measles -IgG Antibodies"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating pregnancy care and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for pregnancy care screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-111",
+    "id": "test-sg-81",
     "slug": "beta-2-glycoprotein-iga",
     "name": "Beta 2 Glycoprotein IgA",
     "shortCode": "B2G",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 1000,
-    "discountedPrice": 700,
+    "discountedPrice": 990,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Beta 2 Glycoprotein IgA"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-112",
+    "id": "test-sg-82",
     "slug": "beta-2-glycoprotein-igg",
     "name": "Beta 2 Glycoprotein IgG",
     "shortCode": "B2G",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility",
+      "female-special"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 1000,
-    "discountedPrice": 700,
+    "discountedPrice": 990,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Beta 2 Glycoprotein IgG"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-113",
+    "id": "test-sg-83",
     "slug": "beta-2-glycoprotein-igm",
     "name": "Beta 2 Glycoprotein IgM",
     "shortCode": "B2G",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility",
+      "female-special"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 1000,
-    "discountedPrice": 700,
+    "discountedPrice": 990,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Beta 2 Glycoprotein IgM"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-114",
+    "id": "test-sg-84",
     "slug": "beta-2-glycoprotein-1-panel-igg-igm-iga",
-    "name": "BETA 2 GLYCOPROTEIN 1 PANEL, IgG, IgM, IgA",
+    "name": "Beta-2 Glycoprotein 1 Panel (IgG, IgM, IgA)",
     "shortCode": "B2G",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility",
+      "female-special"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 2600,
-    "discountedPrice": 1820,
+    "discountedPrice": 2395,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "BETA 2 GLYCOPROTEIN 1 PANEL, IgG, IgM, IgA"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-115",
-    "slug": "premium-full-body-checkup-with-harmone-panel-female",
-    "name": "Premium Full Body Checkup with Harmone Panel - Female",
+    "id": "test-sg-85",
+    "slug": "premium-full-body-checkup-with-hormone-panel-female",
+    "name": "Premium Full Body Checkup with Hormone Panel - Female",
     "shortCode": "PFB",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility",
+      "hormonal",
+      "female-special",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 4600,
-    "discountedPrice": 3220,
+    "discountedPrice": 2199,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 94,
     "parameters": [
-      "Premium Full Body Checkup with Harmone Panel - Female"
+      "LH, FSH and Prolactin",
+      "Vitamin D3 25(OH) & Vitamin B12",
+      "Iron Profile & HbA1C",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-118",
-    "slug": "female-harmones-package",
-    "name": "Female Harmones Package",
+    "id": "test-sg-86",
+    "slug": "female-hormones-package",
+    "name": "Female Hormones Package",
     "shortCode": "FHP",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility",
+      "hormonal",
+      "female-special"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 4350,
-    "discountedPrice": 3045,
+    "discountedPrice": 1799,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 84,
     "parameters": [
-      "Female Harmones Package"
+      "LH, FSH and Prolactin",
+      "Estradiol-E2 and Testosterone Total",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-120",
-    "slug": "meditest-pcod-pcos-panel",
-    "name": "MediTest PCOD ( PCOS ) Panel",
-    "shortCode": "MP(",
+    "id": "test-sg-87",
+    "slug": "sangam-pcod-pcos-panel",
+    "name": "Sangam PCOD ( PCOS ) Panel",
+    "shortCode": "SPP",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility",
+      "hormonal"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 4500,
-    "discountedPrice": 3150,
+    "discountedPrice": 1570,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 31,
     "parameters": [
-      "MediTest PCOD ( PCOS ) Panel"
+      "LH, FSH, TSH",
+      "PRL, Testosterone Total",
+      "CBC, Insulin Fasting"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-122",
+    "id": "test-sg-88",
     "slug": "amh-anti-mullerian-hormone",
     "name": "AMH - Anti Mullerian Hormone",
-    "shortCode": "A-A",
+    "shortCode": "AAM",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility"
+    ],
+    "description": "Assesses ovarian reserve and fertility potential in women independently of menstrual cycle phase.",
     "price": 2100,
-    "discountedPrice": 1470,
+    "discountedPrice": 1190,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3152,24 +3127,27 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "AMH - Anti Mullerian Hormone"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Assesses ovarian reserve and fertility potential in women independently of menstrual cycle phase.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-124",
+    "id": "test-sg-89",
     "slug": "rubella-virus-german-measles-igm",
     "name": "Rubella Virus-German Measles -IgM",
-    "shortCode": "RVM",
+    "shortCode": "RVG",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility"
+    ],
+    "description": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "price": 899,
-    "discountedPrice": 629,
+    "discountedPrice": 340,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3178,180 +3156,216 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Rubella Virus-German Measles -IgM"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for infertility & reproductive screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-125",
+    "id": "test-sg-90",
     "slug": "torch-panel-4-igg",
     "name": "TORCH PANEL-4, IgG",
-    "shortCode": "TPI",
+    "shortCode": "TP4",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility"
+    ],
+    "description": "Screens maternal antibodies against Toxoplasma, Rubella, CMV, and Herpes Simplex to safeguard pregnancy.",
     "price": 2000,
-    "discountedPrice": 1400,
+    "discountedPrice": 790,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 4,
     "parameters": [
-      "TORCH PANEL-4, IgG"
+      "Toxoplasma IgG",
+      "Rubella IgG, HSV 1&2 IgG",
+      "Cytomegalovirus (CMV), IgG"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Screens maternal antibodies against Toxoplasma, Rubella, CMV, and Herpes Simplex to safeguard pregnancy.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-126",
+    "id": "test-sg-91",
     "slug": "torch-panel-4-igm",
     "name": "TORCH PANEL-4, IgM",
-    "shortCode": "TPI",
+    "shortCode": "TP4",
     "category": "infertility",
     "categoryLabel": "Infertility & Reproductive",
-    "description": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "categories": [
+      "infertility"
+    ],
+    "description": "Screens maternal antibodies against Toxoplasma, Rubella, CMV, and Herpes Simplex to safeguard pregnancy.",
     "price": 2000,
-    "discountedPrice": 1400,
+    "discountedPrice": 790,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 4,
     "parameters": [
-      "TORCH PANEL-4, IgM"
+      "Toxoplasma IgM",
+      "Rubella IgG",
+      "HSV 1&2 IgM",
+      "Cytomegalovirus (CMV) IgM"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating infertility and associated biological markers.",
+    "clinicalSignificance": "Screens maternal antibodies against Toxoplasma, Rubella, CMV, and Herpes Simplex to safeguard pregnancy.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-127",
+    "id": "test-sg-92",
     "slug": "luteinising-hormone-lh",
-    "name": "LUTEINISING HORMONE -LH",
-    "shortCode": "LH-",
+    "name": "Luteinising Hormone (LH)",
+    "shortCode": "LHL",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 530,
-    "discountedPrice": 371,
+    "discountedPrice": 290,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "LUTEINISING HORMONE -LH"
+      "Luteinising Hormone (LH)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-128",
+    "id": "test-sg-93",
     "slug": "follicle-stimulating-hormone-fsh",
-    "name": "FOLLICLE STIMULATING HORMONE -FSH",
+    "name": "Follicle Stimulating Hormone (FSH)",
     "shortCode": "FSH",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 530,
-    "discountedPrice": 371,
+    "discountedPrice": 290,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "FOLLICLE STIMULATING HORMONE -FSH"
+      "Follicle Stimulating Hormone (FSH)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-129",
+    "id": "test-sg-94",
     "slug": "erythropoietin",
     "name": "Erythropoietin",
     "shortCode": "E",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 1799,
-    "discountedPrice": 1259,
+    "discountedPrice": 1599,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Erythropoietin"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-130",
+    "id": "test-sg-95",
     "slug": "weil-felix-test",
     "name": "Weil Felix Test",
     "shortCode": "WFT",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 1090,
-    "discountedPrice": 763,
+    "discountedPrice": 790,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 48,
     "parametersCount": 1,
     "parameters": [
       "Weil Felix Test"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-131",
+    "id": "test-sg-96",
     "slug": "serum-prolactin-prl",
     "name": "Serum Prolactin - PRL",
-    "shortCode": "SP-",
+    "shortCode": "SPP",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 530,
-    "discountedPrice": 371,
+    "discountedPrice": 290,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3360,50 +3374,60 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Serum Prolactin - PRL"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-132",
-    "slug": "basic-harmones-female-lh-fsh-prl",
-    "name": "Basic Harmones-Female LH FSH PRL",
-    "shortCode": "BHL",
+    "id": "test-sg-97",
+    "slug": "basic-hormones-female-lh-fsh-prl",
+    "name": "Basic Hormones-Female LH FSH PRL",
+    "shortCode": "BHF",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "female-special",
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 1580,
-    "discountedPrice": 1106,
+    "discountedPrice": 795,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 3,
     "parameters": [
-      "Basic Harmones-Female LH FSH PRL"
+      "LH FSH PRL"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-137",
+    "id": "test-sg-98",
     "slug": "testosterone-total",
     "name": "Testosterone Total",
     "shortCode": "TT",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "male-special",
+      "smoking"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 975,
-    "discountedPrice": 683,
+    "discountedPrice": 440,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3412,24 +3436,27 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Testosterone Total"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-138",
+    "id": "test-sg-99",
     "slug": "estradiol-o-estrogen-e2-test",
     "name": "Estradiol / O Estrogen - E2 Test",
-    "shortCode": "E/O",
+    "shortCode": "EOE",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 850,
-    "discountedPrice": 595,
+    "discountedPrice": 425,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3438,78 +3465,90 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Estradiol / O Estrogen - E2 Test"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-140",
+    "id": "test-sg-100",
     "slug": "male-hormone-test-profile",
     "name": "Male Hormone Test Profile",
     "shortCode": "MHT",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal",
+      "male-special",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 3300,
-    "discountedPrice": 2310,
+    "discountedPrice": 1099,
+    "sampleType": "Blood (Serum)",
+    "tubeColor": "Yellow / SST",
+    "fastingRequired": false,
+    "reportDeliveryHours": 12,
+    "parametersCount": 85,
+    "parameters": [
+      "Testosterone Total",
+      "Thyroid, Heart, Liver,Kidney",
+      "Calcium,Uric Acid & Protein",
+      "CBC, ESR , Urine RM"
+    ],
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
+    "preparationInstructions": [
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
+    ],
+    "isPopular": true,
+    "isActive": true
+  },
+  {
+    "id": "test-sg-101",
+    "slug": "pth-parathyroid-hormoneintact",
+    "name": "PTH (Parathyroid Hormone),Intact",
+    "shortCode": "PPH",
+    "category": "hormonal",
+    "categoryLabel": "Hormonal Imbalance",
+    "categories": [
+      "hormonal"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
+    "price": 1999,
+    "discountedPrice": 695,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Male Hormone Test Profile"
+      "PTH (Parathyroid Hormone),Intact"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-141",
-    "slug": "pth-parathyroid-hormoneintact",
-    "name": "PTH (Parathyroid Hormone),Intact",
-    "shortCode": "P(H",
-    "category": "hormonal",
-    "categoryLabel": "Hormonal Imbalance",
-    "description": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
-    "price": 1999,
-    "discountedPrice": 1399,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 3,
-    "parameters": [
-      "Total Triiodothyronine (T3)",
-      "Total Thyroxine (T4)",
-      "Thyroid Stimulating Hormone (TSH) Ultrasensitive"
-    ],
-    "clinicalSignificance": "Screens and monitors hyperthyroidism, hypothyroidism, goiter, thyroiditis, and metabolic rate regulation.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-142",
+    "id": "test-sg-102",
     "slug": "acth-adreno-cortico-tropic-hormone",
     "name": "ACTH (Adreno Cortico Tropic Hormone)",
-    "shortCode": "A(C",
+    "shortCode": "AAC",
     "category": "hormonal",
     "categoryLabel": "Hormonal Imbalance",
-    "description": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "categories": [
+      "hormonal"
+    ],
+    "description": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "price": 2499,
-    "discountedPrice": 1749,
+    "discountedPrice": 1265,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3518,102 +3557,128 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "ACTH (Adreno Cortico Tropic Hormone)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating hormonal imbalance and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for hormonal imbalance screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-144",
+    "id": "test-sg-103",
     "slug": "full-body-checkup-complete-care-gold",
     "name": "Full Body Checkup- Complete Care Gold",
     "shortCode": "FBC",
     "category": "child-special",
-    "categoryLabel": "Pediatric & Child Special",
-    "description": "Diagnostic clinical profile for evaluating child special and associated biological markers.",
+    "categoryLabel": "Child Special",
+    "categories": [
+      "child-special"
+    ],
+    "description": "Accurate laboratory investigation for child special screening, clinical evaluation, and diagnostic clarity.",
     "price": 2300,
-    "discountedPrice": 1610,
+    "discountedPrice": 1099,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 87,
     "parameters": [
-      "Full Body Checkup- Complete Care Gold"
+      "Iron Profile, Calcium, Uric Acid & Protein",
+      "Complete Blood Count with ESR",
+      "Vital Organs -Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating child special and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for child special screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-147",
+    "id": "test-sg-104",
     "slug": "full-body-checkup-panel-1-83-tests",
     "name": "Full Body Checkup Panel 1 @ 83 Tests",
     "shortCode": "FBC",
     "category": "child-special",
-    "categoryLabel": "Pediatric & Child Special",
-    "description": "Diagnostic clinical profile for evaluating child special and associated biological markers.",
+    "categoryLabel": "Child Special",
+    "categories": [
+      "child-special"
+    ],
+    "description": "Accurate laboratory investigation for child special screening, clinical evaluation, and diagnostic clarity.",
     "price": 2100,
-    "discountedPrice": 1470,
+    "discountedPrice": 799,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 80,
     "parameters": [
-      "Full Body Checkup Panel 1 @ 83 Tests"
+      "Calcium, Uric Acid & Protein",
+      "Thyroid Profile Complete – T3 T4 TSH",
+      "Lipid/Cholesterol Extended Profile"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating child special and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for child special screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-149",
+    "id": "test-sg-105",
     "slug": "premium-full-body-checkup-with-hormone-panel-male",
     "name": "Premium Full Body Checkup with Hormone Panel - Male",
     "shortCode": "PFB",
     "category": "male-special",
-    "categoryLabel": "Men's Health Special",
-    "description": "Diagnostic clinical profile for evaluating male special and associated biological markers.",
+    "categoryLabel": "Male Special",
+    "categories": [
+      "male-special"
+    ],
+    "description": "Accurate laboratory investigation for male special screening, clinical evaluation, and diagnostic clarity.",
     "price": 4100,
-    "discountedPrice": 2870,
+    "discountedPrice": 1999,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 92,
     "parameters": [
-      "Premium Full Body Checkup with Hormone Panel - Male"
+      "Testosterone Total",
+      "Vitamin D3 25(OH) & Vit. B12",
+      "Iron Profile & HbA1C",
+      "Thyroid, Heart, Liver, Kidney"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating male special and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for male special screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-152",
+    "id": "test-sg-106",
     "slug": "testosterone-free",
     "name": "Testosterone Free",
     "shortCode": "TF",
     "category": "male-special",
-    "categoryLabel": "Men's Health Special",
-    "description": "Diagnostic clinical profile for evaluating male special and associated biological markers.",
+    "categoryLabel": "Male Special",
+    "categories": [
+      "male-special",
+      "smoking"
+    ],
+    "description": "Accurate laboratory investigation for male special screening, clinical evaluation, and diagnostic clarity.",
     "price": 1900,
-    "discountedPrice": 1330,
+    "discountedPrice": 770,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3622,154 +3687,181 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Testosterone Free"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating male special and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for male special screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
-    "isPopular": false,
+    "isPopular": true,
     "isActive": true
   },
   {
-    "id": "test-meditest-169",
+    "id": "test-sg-107",
     "slug": "premium-full-body-checkup-senior-male",
     "name": "Premium Full Body Checkup - Senior Male",
     "shortCode": "PFB",
     "category": "senior-male",
     "categoryLabel": "Senior Male Special",
-    "description": "Diagnostic clinical profile for evaluating senior male special and associated biological markers.",
+    "categories": [
+      "senior-male",
+      "stress"
+    ],
+    "description": "Accurate laboratory investigation for senior male special screening, clinical evaluation, and diagnostic clarity.",
     "price": 5600,
-    "discountedPrice": 3920,
+    "discountedPrice": 2499,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 96,
     "parameters": [
-      "Premium Full Body Checkup - Senior Male"
+      "PSA - Cancer Marker",
+      "Amylase, Lipase, HsCRP - Advanced Cardiac Markers",
+      "RA Factor, Vitamin D3 25OH, Vitamin B12"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating senior male special and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for senior male special screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-182",
+    "id": "test-sg-108",
     "slug": "premium-full-body-checkup-senior-female",
     "name": "Premium Full Body Checkup - Senior Female",
     "shortCode": "PFB",
     "category": "senior-female",
     "categoryLabel": "Senior Female Special",
-    "description": "Diagnostic clinical profile for evaluating senior female special and associated biological markers.",
+    "categories": [
+      "senior-female"
+    ],
+    "description": "Accurate laboratory investigation for senior female special screening, clinical evaluation, and diagnostic clarity.",
     "price": 5600,
-    "discountedPrice": 3920,
+    "discountedPrice": 2499,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 96,
     "parameters": [
-      "Premium Full Body Checkup - Senior Female"
+      "CA 125- Cancer Marker",
+      "Amylase, Lipase, HsCRP - Advanced Cardiac Markers",
+      "RA Factor, Vitamin D3 25OH, Vitamin B12"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating senior female special and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for senior female special screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-191",
+    "id": "test-sg-109",
     "slug": "aspergillus-igm",
     "name": "Aspergillus IgM",
     "shortCode": "AI",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 1600,
-    "discountedPrice": 1120,
+    "discountedPrice": 1590,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Aspergillus IgM"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-192",
+    "id": "test-sg-110",
     "slug": "allergy-screening-package",
     "name": "Allergy Screening Package",
     "shortCode": "ASP",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 1999,
-    "discountedPrice": 1399,
+    "discountedPrice": 699,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Allergy Screening Package"
+      "Allergy Package 26 Parameters"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-193",
+    "id": "test-sg-111",
     "slug": "serum-ige-total-immunoglobulin-ige",
     "name": "Serum IgE Total - Immunoglobulin IgE",
     "shortCode": "SIT",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 1250,
-    "discountedPrice": 875,
+    "discountedPrice": 499,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "Serum IgE Total - Immunoglobulin IgE"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-194",
+    "id": "test-sg-112",
     "slug": "tissue-transglutaminase-iga-ttg-iga",
     "name": "Tissue Transglutaminase IgA (tTG-IgA)",
     "shortCode": "TTI",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 1599,
-    "discountedPrice": 1119,
+    "discountedPrice": 695,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3778,128 +3870,143 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Tissue Transglutaminase IgA (tTG-IgA)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-195",
+    "id": "test-sg-113",
     "slug": "tissue-transglutaminase-igg-ttg-igg",
-    "name": "TISSUE TRANSGLUTAMINASE - IgG-TTG IgG",
-    "shortCode": "TT-",
+    "name": "Tissue Transglutaminase IgG (tTG-IgG)",
+    "shortCode": "TTI",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 1599,
-    "discountedPrice": 1119,
+    "discountedPrice": 695,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 24,
     "parametersCount": 1,
     "parameters": [
       "TISSUE TRANSGLUTAMINASE - IgG-TTG IgG"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-196",
-    "slug": "allergy-milk-doodh",
-    "name": "Allergy MILK (Doodh)",
-    "shortCode": "AM(",
+    "id": "test-sg-114",
+    "slug": "milk-allergy-test-ige-specific",
+    "name": "Milk Allergy Test (IgE Specific)",
+    "shortCode": "MAT",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 2999,
-    "discountedPrice": 2099,
+    "discountedPrice": 1099,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Allergy MILK (Doodh)"
+      "Milk Allergy"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-197",
-    "slug": "allergy-aspergillus-fumigatus",
-    "name": "Allergy, Aspergillus Fumigatus",
-    "shortCode": "AAF",
+    "id": "test-sg-115",
+    "slug": "aspergillus-fumigatus-allergy-ige-specific",
+    "name": "Aspergillus Fumigatus Allergy (IgE Specific)",
+    "shortCode": "AFA",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 2399,
-    "discountedPrice": 1679,
+    "discountedPrice": 980,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Allergy, Aspergillus Fumigatus"
+      "Allergy Package"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-198",
+    "id": "test-sg-116",
     "slug": "allergy-panel-i-vegetarian-non-vegetarian-inhalants-drugs",
     "name": "Allergy Panel I (Vegetarian + Non-Vegetarian + Inhalants+ Drugs)",
     "shortCode": "API",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "price": 10000,
-    "discountedPrice": 7000,
+    "discountedPrice": 4900,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
-    "reportDeliveryHours": 12,
+    "reportDeliveryHours": 144,
     "parametersCount": 1,
     "parameters": [
-      "Allergy Panel I (Vegetarian + Non-Vegetarian + Inhalants+ Drugs)"
+      "Allergy Package"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Measures Immunoglobulin E immune sensitization to dietary, inhalant, or environmental allergens.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-199",
+    "id": "test-sg-117",
     "slug": "aec-absolute-eosinophil-count",
     "name": "AEC-Absolute Eosinophil Count",
-    "shortCode": "AEC",
+    "shortCode": "AAE",
     "category": "allergy",
     "categoryLabel": "Allergy Screening",
-    "description": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "categories": [
+      "allergy"
+    ],
+    "description": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "price": 250,
-    "discountedPrice": 175,
+    "discountedPrice": 140,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3908,57 +4015,27 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "AEC-Absolute Eosinophil Count"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating allergy and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for allergy screening screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-203",
-    "slug": "lipid-profile-2",
-    "name": "Lipid Profile",
-    "shortCode": "LP",
-    "category": "alcoholism",
-    "categoryLabel": "Alcohol & Lifestyle Risk",
-    "description": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
-    "price": 490,
-    "discountedPrice": 343,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": true,
-    "fastingHours": 10,
-    "reportDeliveryHours": 12,
-    "parametersCount": 6,
-    "parameters": [
-      "Total Cholesterol",
-      "Triglycerides",
-      "HDL Cholesterol",
-      "LDL Cholesterol",
-      "VLDL Cholesterol",
-      "Chol/HDL Ratio"
-    ],
-    "clinicalSignificance": "Assesses coronary artery disease risk, arterial plaque buildup, and overall cardiovascular health.",
-    "preparationInstructions": [
-      "Fasting of 10 hours is required before sample collection.",
-      "Plain water may be consumed freely.",
-      "Avoid alcohol or heavy fatty meals the previous evening."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-206",
+    "id": "test-sg-118",
     "slug": "amylase-blood-test",
     "name": "Amylase Blood Test",
     "shortCode": "ABT",
     "category": "alcoholism",
     "categoryLabel": "Alcohol & Lifestyle Risk",
-    "description": "Diagnostic clinical profile for evaluating alcoholism and associated biological markers.",
+    "categories": [
+      "alcoholism"
+    ],
+    "description": "Accurate laboratory investigation for alcohol & lifestyle risk screening, clinical evaluation, and diagnostic clarity.",
     "price": 680,
-    "discountedPrice": 476,
+    "discountedPrice": 345,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
@@ -3967,209 +4044,217 @@ export const INITIAL_TESTS: DiagnosticTest[] = [
     "parameters": [
       "Amylase Blood Test"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating alcoholism and associated biological markers.",
+    "clinicalSignificance": "Accurate laboratory investigation for alcohol & lifestyle risk screening, clinical evaluation, and diagnostic clarity.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-222",
+    "id": "test-sg-119",
     "slug": "iron-profile",
     "name": "Iron Profile",
     "shortCode": "IP",
     "category": "anaemia",
     "categoryLabel": "Anaemia & Iron Deficiency",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "anaemia"
+    ],
+    "description": "Evaluates iron stores, serum iron availability, and deficiency anemia vs overload disorders.",
     "price": 580,
-    "discountedPrice": 406,
+    "discountedPrice": 349,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
-    "parametersCount": 1,
+    "parametersCount": 4,
     "parameters": [
       "Iron Profile"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Evaluates iron stores, serum iron availability, and deficiency anemia vs overload disorders.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-223",
+    "id": "test-sg-120",
     "slug": "serum-iron",
     "name": "Serum Iron",
     "shortCode": "SI",
     "category": "anaemia",
     "categoryLabel": "Anaemia & Iron Deficiency",
-    "description": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "categories": [
+      "anaemia"
+    ],
+    "description": "Evaluates iron stores, serum iron availability, and deficiency anemia vs overload disorders.",
     "price": 425,
-    "discountedPrice": 298,
+    "discountedPrice": 199,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
+    "fastingRequired": true,
+    "fastingHours": 10,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
       "Serum Iron"
     ],
-    "clinicalSignificance": "Detects micronutrient deficiencies vital for bone density, neurological function, erythropoiesis, and immunity.",
+    "clinicalSignificance": "Evaluates iron stores, serum iron availability, and deficiency anemia vs overload disorders.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "Overnight fasting of 10 hours is recommended prior to sample collection.",
+      "Drink plain water to stay hydrated.",
+      "Avoid alcohol or heavy meals the night before."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-224",
+    "id": "test-sg-121",
     "slug": "thalassemia-profile",
     "name": "Thalassemia Profile",
     "shortCode": "TP",
     "category": "anaemia",
     "categoryLabel": "Anaemia & Iron Deficiency",
-    "description": "Diagnostic clinical profile for evaluating anaemia and associated biological markers.",
+    "categories": [
+      "anaemia"
+    ],
+    "description": "Accurate laboratory investigation for anaemia & iron deficiency screening, clinical evaluation, and diagnostic clarity.",
     "price": 1999,
-    "discountedPrice": 1399,
+    "discountedPrice": 1070,
+    "sampleType": "Blood (EDTA Whole Blood)",
+    "tubeColor": "Purple / EDTA",
+    "fastingRequired": false,
+    "reportDeliveryHours": 12,
+    "parametersCount": 29,
+    "parameters": [
+      "HB Electrophoresis, Iron Profile, CBC"
+    ],
+    "clinicalSignificance": "Accurate laboratory investigation for anaemia & iron deficiency screening, clinical evaluation, and diagnostic clarity.",
+    "preparationInstructions": [
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
+    ],
+    "isPopular": false,
+    "isActive": true
+  },
+  {
+    "id": "test-sg-122",
+    "slug": "reticulocyte-count",
+    "name": "Reticulocyte Count",
+    "shortCode": "RC",
+    "category": "anaemia",
+    "categoryLabel": "Anaemia & Iron Deficiency",
+    "categories": [
+      "anaemia"
+    ],
+    "description": "Accurate laboratory investigation for anaemia & iron deficiency screening, clinical evaluation, and diagnostic clarity.",
+    "price": 699,
+    "discountedPrice": 265,
+    "sampleType": "Blood (EDTA Whole Blood)",
+    "tubeColor": "Purple / EDTA",
+    "fastingRequired": false,
+    "reportDeliveryHours": 12,
+    "parametersCount": 1,
+    "parameters": [
+      "Reticulocyte Count"
+    ],
+    "clinicalSignificance": "Accurate laboratory investigation for anaemia & iron deficiency screening, clinical evaluation, and diagnostic clarity.",
+    "preparationInstructions": [
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
+    ],
+    "isPopular": false,
+    "isActive": true
+  },
+  {
+    "id": "test-sg-123",
+    "slug": "sangam-std-viral-infection",
+    "name": "Sangam STD (Viral Infection)",
+    "shortCode": "SSV",
+    "category": "std",
+    "categoryLabel": "STD & Sexual Health",
+    "categories": [
+      "std"
+    ],
+    "description": "Confidential, high-specificity serological screening for viral and sexually transmitted infections.",
+    "price": 610,
+    "discountedPrice": 290,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
     "parametersCount": 1,
     "parameters": [
-      "Thalassemia Profile"
+      "Sangam STD (Viral Infection)"
     ],
-    "clinicalSignificance": "Diagnostic clinical profile for evaluating anaemia and associated biological markers.",
+    "clinicalSignificance": "Confidential, high-specificity serological screening for viral and sexually transmitted infections.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-225",
-    "slug": "reticulocyte-count",
-    "name": "Reticulocyte Count",
-    "shortCode": "RC",
-    "category": "anaemia",
-    "categoryLabel": "Anaemia & Iron Deficiency",
-    "description": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
-    "price": 699,
-    "discountedPrice": 489,
-    "sampleType": "Blood (EDTA Whole Blood)",
-    "tubeColor": "Purple / EDTA",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 15,
-    "parameters": [
-      "Hemoglobin",
-      "TLC (WBC)",
-      "Platelet Count",
-      "RBC Count",
-      "PCV",
-      "MCV",
-      "MCH",
-      "MCHC",
-      "RDW",
-      "Neutrophils",
-      "Lymphocytes",
-      "Monocytes",
-      "Eosinophils",
-      "Basophils",
-      "ESR"
-    ],
-    "clinicalSignificance": "Evaluates cellular components of blood to identify infections, anemia, leukemia, and inflammatory states.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-226",
-    "slug": "meditest-std-viral-infection",
-    "name": "Meditest STD (Viral Infection)",
-    "shortCode": "MS(",
-    "category": "std",
-    "categoryLabel": "STD & Sexual Health",
-    "description": "Sensitive immunological assay for blood-borne and sexually transmitted pathogens with strict clinical confidentiality.",
-    "price": 610,
-    "discountedPrice": 427,
-    "sampleType": "Blood (Serum)",
-    "tubeColor": "Yellow / SST",
-    "fastingRequired": false,
-    "reportDeliveryHours": 12,
-    "parametersCount": 2,
-    "parameters": [
-      "Meditest STD (Viral Infection)",
-      "Assay Cut-off Index (S/CO)"
-    ],
-    "clinicalSignificance": "Sensitive immunological assay for blood-borne and sexually transmitted pathogens with strict clinical confidentiality.",
-    "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
-    ],
-    "isPopular": false,
-    "isActive": true
-  },
-  {
-    "id": "test-meditest-227",
+    "id": "test-sg-124",
     "slug": "tpha-treponema-pallidum-hemagglutination",
-    "name": "TPHA TREPONEMA PALLIDUM HEMAGGLUTINATION",
+    "name": "TPHA (Treponema Pallidum Hemagglutination)",
     "shortCode": "TTP",
     "category": "std",
     "categoryLabel": "STD & Sexual Health",
-    "description": "Sensitive immunological assay for blood-borne and sexually transmitted pathogens with strict clinical confidentiality.",
+    "categories": [
+      "std"
+    ],
+    "description": "Confidential, high-specificity serological screening for viral and sexually transmitted infections.",
     "price": 999,
-    "discountedPrice": 699,
+    "discountedPrice": 495,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "TPHA TREPONEMA PALLIDUM HEMAGGLUTINATION",
-      "Assay Cut-off Index (S/CO)"
+      "TPHA (Treponema Pallidum Hemagglutination)"
     ],
-    "clinicalSignificance": "Sensitive immunological assay for blood-borne and sexually transmitted pathogens with strict clinical confidentiality.",
+    "clinicalSignificance": "Confidential, high-specificity serological screening for viral and sexually transmitted infections.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true
   },
   {
-    "id": "test-meditest-228",
-    "slug": "hiv-1-and-2-antibodies-hiv-aids-test-in-delhi-ncr",
-    "name": "HIV 1 and 2 - Antibodies | HIV AIDS test in Delhi NCR",
+    "id": "test-sg-125",
+    "slug": "hiv-1-and-2-antibodies",
+    "name": "HIV 1 and 2 - Antibodies",
     "shortCode": "H1A",
     "category": "std",
     "categoryLabel": "STD & Sexual Health",
-    "description": "Sensitive immunological assay for blood-borne and sexually transmitted pathogens with strict clinical confidentiality.",
+    "categories": [
+      "std"
+    ],
+    "description": "Confidential, high-specificity serological screening for viral and sexually transmitted infections.",
     "price": 610,
-    "discountedPrice": 427,
+    "discountedPrice": 290,
     "sampleType": "Blood (Serum)",
     "tubeColor": "Yellow / SST",
     "fastingRequired": false,
     "reportDeliveryHours": 12,
-    "parametersCount": 2,
+    "parametersCount": 1,
     "parameters": [
-      "HIV 1 and 2 - Antibodies | HIV AIDS test in Delhi NCR",
-      "Assay Cut-off Index (S/CO)"
+      "HIV 1 and 2 - Antibodies"
     ],
-    "clinicalSignificance": "Sensitive immunological assay for blood-borne and sexually transmitted pathogens with strict clinical confidentiality.",
+    "clinicalSignificance": "Confidential, high-specificity serological screening for viral and sexually transmitted infections.",
     "preparationInstructions": [
-      "No special dietary restrictions or fasting needed before sample collection.",
-      "Stay normally hydrated before blood collection."
+      "No special fasting required; sample can be collected anytime.",
+      "Inform our phlebotomist about any ongoing daily medications."
     ],
     "isPopular": false,
     "isActive": true

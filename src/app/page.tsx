@@ -384,16 +384,25 @@ export default function HomePage() {
                 Curated by senior pathologists for regular organ monitoring, disease prevention, and wellness tracking.
               </p>
             </div>
-            <Link
-              href="/packages"
-              className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-sm font-bold text-[#0b3866] hover:text-[#00a896] transition-colors"
-            >
-              <span>Explore All Packages</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="mt-4 md:mt-0 flex flex-wrap items-center gap-4">
+              <Link
+                href="/rate-list"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-xl text-xs font-extrabold transition-colors"
+              >
+                <span>1-Page Rate List</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/packages"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b3866] hover:text-[#00a896] transition-colors"
+              >
+                <span>Explore All Packages</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {INITIAL_PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
@@ -514,7 +523,7 @@ export default function HomePage() {
               { id: 'basic', label: 'Basic Health Package (₹999)', badge: 'Bestseller' },
               { id: 'advanced', label: 'Platinum Health Package (₹1,499)', badge: 'Full Body' },
               { id: 'cardiac', label: 'Cardiac Health Profile (₹2,499)', badge: 'Heart Care' },
-              { id: 'hairfall', label: 'Hair Treatment Screening (₹2,499)', badge: 'Men & Women' },
+              { id: 'hairfall', label: 'Hair Fall Screening (₹2,499)', badge: 'Men & Women' },
             ].map((tab) => {
               const active = activeBrochure === tab.id;
               return (
@@ -599,16 +608,16 @@ export default function HomePage() {
                         <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Double Saver</span>
                       </div>
                       <div className="flex items-baseline gap-2">
-                        <span className="text-3xl font-black text-emerald-800">₹1,499</span>
-                        <span className="text-xs line-through text-slate-400">₹4,798</span>
-                        <span className="text-xs font-bold text-emerald-600">Save ₹3,299</span>
+                        <span className="text-3xl font-black text-emerald-800">₹1,899</span>
+                        <span className="text-xs line-through text-slate-400">₹4,998</span>
+                        <span className="text-xs font-bold text-emerald-600">Save ₹3,099</span>
                       </div>
-                      <p className="text-[11px] text-slate-600">Full 8-profile testing for two family members or couple.</p>
+                      <p className="text-[11px] text-slate-600">Full 9-profile testing (62 Parameters each) for two family members or couple.</p>
                       <button
-                        onClick={() => bookNow({ type: 'package', id: 'pkg-basic-health', slug: 'basic-health-package', name: 'Basic Health Package (2 Persons)', price: 1499 })}
+                        onClick={() => bookNow({ type: 'package', id: 'pkg-basic-health', slug: 'basic-health-package', name: 'Basic Health Package (2 Persons)', price: 1899 })}
                         className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-colors mt-2"
                       >
-                        Book for 2 (₹1,499)
+                        Book for 2 (₹1,899)
                       </button>
                     </div>
                   </div>
@@ -632,14 +641,14 @@ export default function HomePage() {
               </div>
             )}
 
-            {/* TAB 2: ADVANCED HEALTH PACKAGE (₹1,499) */}
+            {/* TAB 2: PLATINUM HEALTH PACKAGE (₹1,499) */}
             {activeBrochure === 'advanced' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
                 <div className="lg:col-span-5 bg-slate-900 p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
                   <div className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 group">
                     <Image
                       src="/images/platinum-advanced-health-package-official.jpg"
-                      alt="Advanced Health Package ₹1499 - Sangam Diagnostics"
+                      alt="Platinum Health Package ₹1499 Official Brochure - Sangam Diagnostics"
                       width={600}
                       height={850}
                       className="w-full h-auto object-cover transform transition-transform duration-300 group-hover:scale-105"
@@ -653,28 +662,30 @@ export default function HomePage() {
                 <div className="lg:col-span-7 p-6 sm:p-10 space-y-6">
                   <div>
                     <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full uppercase">
-                      Most Comprehensive 78+ Parameters
+                      Most Comprehensive • 88 Parameters (13 Profiles)
                     </span>
                     <h3 className="text-3xl font-black text-[#0b3866] mt-2 leading-tight">
-                      Platinum Health Package (Advanced) @ ₹1,499 Only
+                      Platinum Health Package @ ₹1,499 Only
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                      Our flagship preventive checkup covering 13 major clinical profiles and 88 parameters from our official brochure. Includes Heart, Liver, Kidney, Thyroid, HbA1c, Vitamin D3, B12, Calcium & deep Iron Profile.
+                      Our flagship preventive checkup covering 13 major clinical profiles and 88 parameters from our official brochure. Includes Heart, Liver, Kidney, Thyroid, HbA1c, Vitamin D3, B12, Calcium &amp; deep Iron Profile.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {[
-                      'Vitamin D (25-OH)',
+                      'Vitamin D3 (25-OH)',
                       'Vitamin B12',
                       'Complete Iron Profile',
                       'HbA1c (3-Month Sugar)',
+                      'Sugar Fasting',
                       'Lipid Profile (Heart)',
                       'Liver Function (LFT)',
                       'Kidney Function (KFT)',
+                      'eGFR Level',
                       'Thyroid Profile (T3, T4, TSH)',
                       'CBC & ESR (24 params)',
-                      'Urine Routine & Microscopy',
+                      'S. Calcium & Urine RM',
                     ].map((item) => (
                       <div key={item} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 text-center">
                         {item}
@@ -684,7 +695,7 @@ export default function HomePage() {
 
                   <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 flex items-center justify-between">
                     <div>
-                      <span className="text-xs text-emerald-900 font-bold block">Flat Promotional Offer (MRP ₹3,999)</span>
+                      <span className="text-xs text-emerald-900 font-bold block">Promotional Offer (MRP ₹3,999 • Couple ₹2,799)</span>
                       <span className="text-[11px] text-emerald-700">Save ₹2,500 • Free Home Collection</span>
                     </div>
                     <span className="text-3xl font-black text-emerald-800">₹1,499</span>
@@ -692,18 +703,17 @@ export default function HomePage() {
 
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <button
-                      onClick={() => bookNow({ type: 'package', id: 'pkg-advanced-health', slug: 'advanced-health-package', name: 'Advanced Health Package', price: 1499 })}
+                      onClick={() => bookNow({ type: 'package', id: 'pkg-advanced-health', slug: 'advanced-health-package', name: 'Platinum Health Package', price: 1499 })}
                       className="py-3 px-6 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow"
                     >
-                      Book Advanced Package (₹1,499)
+                      Book Platinum Package (₹1,499)
                     </button>
-                    <a
-                      href="tel:8796645850"
-                      className="py-3 px-5 bg-[#0b3866] hover:bg-[#082848] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-colors flex items-center gap-2 shadow"
+                    <Link
+                      href="/packages/advanced-health-package"
+                      className="py-3 px-5 border border-slate-300 hover:border-[#0b3866] text-slate-700 hover:text-[#0b3866] font-bold text-xs sm:text-sm rounded-xl transition-colors"
                     >
-                      <Phone className="w-4 h-4 text-cyan-300" />
-                      <span>Call Aryan Saini (8796645850)</span>
-                    </a>
+                      View Package Details
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -896,22 +906,27 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {TEST_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/tests?category=${cat.slug}`}
-                className="p-4 rounded-2xl border border-slate-200 hover:border-[#00a896] hover:shadow-md transition-all text-center group bg-slate-50/50 hover:bg-white flex flex-col items-center"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0b3866] group-hover:bg-[#00a896] group-hover:text-white transition-colors flex items-center justify-center mb-3">
-                  <FlaskConical className="w-6 h-6" />
-                </div>
-                <h3 className="font-bold text-xs sm:text-sm text-slate-800 group-hover:text-[#0b3866] transition-colors">
-                  {cat.name}
-                </h3>
-                <span className="text-[11px] text-slate-400 mt-1">{cat.testsCount} Tests Available</span>
-              </Link>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {TEST_CATEGORIES.map((cat) => {
+              const liveCount = INITIAL_TESTS.filter(
+                (t) => t.category === cat.slug || t.categories?.includes(cat.slug)
+              ).length;
+              return (
+                <Link
+                  key={cat.id}
+                  href={`/tests?category=${cat.slug}`}
+                  className="p-4 rounded-2xl border border-slate-200 hover:border-[#00a896] hover:shadow-md transition-all text-center group bg-slate-50/50 hover:bg-white flex flex-col items-center justify-between"
+                >
+                  <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#0b3866] group-hover:bg-[#00a896] group-hover:text-white transition-colors flex items-center justify-center mb-2.5">
+                    <FlaskConical className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-xs sm:text-sm text-slate-800 group-hover:text-[#0b3866] transition-colors line-clamp-2">
+                    {cat.name}
+                  </h3>
+                  <span className="text-[11px] text-slate-400 mt-1">{liveCount} Tests Available</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -919,18 +934,27 @@ export default function HomePage() {
       {/* 5. POPULAR INDIVIDUAL TESTS LIST */}
       <section className="py-14 px-4 bg-slate-50 border-t border-slate-200/60">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
             <div>
               <span className="text-xs font-bold text-[#00a896] uppercase tracking-wider">Individual Pathology Tests</span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0b3866] mt-1">Frequently Prescribed Tests</h2>
             </div>
-            <Link
-              href="/tests"
-              className="mt-2 sm:mt-0 text-xs sm:text-sm font-bold text-[#0b3866] hover:text-[#00a896] transition-colors flex items-center gap-1"
-            >
-              <span>View Full 100+ Tests Catalogue</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/rate-list"
+                className="text-xs sm:text-sm font-extrabold text-[#00a896] hover:text-[#0b3866] transition-colors flex items-center gap-1"
+              >
+                <span>Open 1-Page Rate List</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/tests"
+                className="text-xs sm:text-sm font-bold text-[#0b3866] hover:text-[#00a896] transition-colors flex items-center gap-1"
+              >
+                <span>View Full {INITIAL_TESTS.length} Tests Catalogue</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

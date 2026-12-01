@@ -119,7 +119,7 @@ export default function AdminDashboardPage() {
     source: 'web_callback' as Lead['source'],
     temperature: 'hot' as Lead['temperature'],
     interestDescription: '',
-    estimatedValue: 799,
+    estimatedValue: 999,
   });
 
   // Quotation Review Workbench State
@@ -424,7 +424,7 @@ export default function AdminDashboardPage() {
           source: 'web_callback',
           temperature: 'hot',
           interestDescription: '',
-          estimatedValue: 799,
+          estimatedValue: 999,
         });
         showFeedback('Lead registered & instant automated WhatsApp quote dispatched!');
       }

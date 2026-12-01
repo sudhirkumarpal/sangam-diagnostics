@@ -50,9 +50,9 @@ export default function OffersPage() {
               <span className="px-3 py-1 bg-amber-400 text-slate-900 text-[10px] font-black rounded-full uppercase tracking-wider">
                 Flagship Package Offer
               </span>
-              <h2 className="text-2xl font-black">Basic Health Package @ ₹799 Only</h2>
+              <h2 className="text-2xl font-black">Basic Health Package @ ₹999 Only</h2>
               <p className="text-xs sm:text-sm text-cyan-100 leading-relaxed">
-                8 core clinical profiles (CBC, ESR, Sugar Fasting, KFT Extended, LFT, Lipid, Thyroid, Urine RM) with complimentary home collection.
+                9 core clinical profiles (Lipid, CBC &amp; ESR, LFT, KFT, Thyroid, eGFR, Sugar Fasting, Urine RM, S. Calcium — 62 Parameters) with complimentary home collection.
               </p>
             </div>
 
@@ -61,7 +61,7 @@ export default function OffersPage() {
                 href="/packages/basic-health-package"
                 className="flex-1 py-3 bg-white text-[#0b3866] font-extrabold text-xs sm:text-sm rounded-xl shadow hover:bg-slate-100 transition-colors text-center"
               >
-                Claim ₹799 Package
+                Claim ₹999 Package
               </Link>
               <a
                 href="tel:8796645850"
@@ -79,11 +79,11 @@ export default function OffersPage() {
                 <span className="px-3 py-1 bg-emerald-400 text-slate-950 text-[10px] font-black rounded-full uppercase tracking-wider">
                   Full Body Special
                 </span>
-                <span className="text-xs text-emerald-200 font-mono">78+ Parameters</span>
+                <span className="text-xs text-emerald-200 font-mono">88 Parameters</span>
               </div>
-              <h2 className="text-2xl font-black">Advanced Health Package @ ₹1,499 Only</h2>
+              <h2 className="text-2xl font-black">Platinum Health Package @ ₹1,499 Only</h2>
               <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
-                Complete checkup adding Vitamin D (25-OH), Vitamin B12, Complete Iron Profile, and HbA1c to all vital profiles. Save ₹2,500.
+                13 clinical profiles adding Vitamin D (25-OH), Vitamin B12, Complete Iron Profile, and HbA1c to all vital organ tests. Save ₹2,500 (MRP ₹3,999).
               </p>
             </div>
 
@@ -105,41 +105,41 @@ export default function OffersPage() {
           </div>
         </div>
 
-        {/* Secondary Banners: Cardiac & Hair Treatment */}
+        {/* Secondary Banners: Cardiac & Hair Fall Screening */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-gradient-to-r from-rose-900 via-red-950 to-slate-900 text-white p-7 rounded-3xl shadow-lg flex flex-col justify-between space-y-4 border border-rose-500/30">
             <div className="space-y-2">
               <span className="px-3 py-1 bg-rose-400 text-slate-950 text-[10px] font-black rounded-full uppercase tracking-wider">
-                Heart Wellness
+                Heart Wellness • 16 Clinical Profiles
               </span>
-              <h3 className="text-xl font-black">Cardiac Health Profile @ ₹1,299 Only</h3>
+              <h3 className="text-xl font-black">Cardiac Health Profile @ ₹2,499 Only</h3>
               <p className="text-xs text-rose-100 leading-relaxed">
-                Lipid Profile, hs-CRP, Homocysteine, Fasting Sugar &amp; HbA1c, SGOT/AST, KFT &amp; eGFR, Electrolytes. MRP ₹3,200.
+                CPK-MB, hs-CRP, S LDH, Troponin-T, CPK, APO-1, APO-3, Lipid Profile, LFT, KFT, CBC &amp; ESR, Thyroid, eGFR, S. Calcium, Sugar &amp; Urine R/M. MRP ₹4,999.
               </p>
             </div>
             <Link
               href="/packages/cardiac-health-profile"
               className="py-2.5 bg-white text-rose-950 font-extrabold text-xs rounded-xl text-center hover:bg-rose-50 transition-colors"
             >
-              Book Cardiac Profile (₹1,299)
+              Book Cardiac Profile (₹2,499)
             </Link>
           </div>
 
           <div className="bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-900 text-white p-7 rounded-3xl shadow-lg flex flex-col justify-between space-y-4 border border-purple-500/30">
             <div className="space-y-2">
               <span className="px-3 py-1 bg-purple-400 text-slate-950 text-[10px] font-black rounded-full uppercase tracking-wider">
-                Trichology Special
+                Trichology Special • 10 Tests Each
               </span>
-              <h3 className="text-xl font-black">Hair Treatment Screening @ ₹2,499 Only</h3>
+              <h3 className="text-xl font-black">Hair Fall Screening @ ₹2,499 Only</h3>
               <p className="text-xs text-purple-100 leading-relaxed">
-                Men&apos;s &amp; Women&apos;s panels with Testosterone, Ferritin, Zinc, Vit D, B12, Iron Profile, Thyroid. 2 Persons: ₹4,500.
+                Men&apos;s &amp; Women&apos;s panels covering Testosterone, Ferritin, Zinc, Vit D, B12, Iron Profile, Thyroid, Calcium / Progesterone. 2 Persons: ₹4,500.
               </p>
             </div>
             <Link
               href="/packages/hair-treatment-screening-men"
               className="py-2.5 bg-white text-purple-950 font-extrabold text-xs rounded-xl text-center hover:bg-purple-50 transition-colors"
             >
-              Book Hair Treatment (₹2,499)
+              Book Hair Fall Screening (₹2,499)
             </Link>
           </div>
         </div>

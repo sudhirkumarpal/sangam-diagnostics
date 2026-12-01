@@ -47,9 +47,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Liver Function Test (LFT)',
+    canonicalName: 'Liver Function Test (LFT Complete)',
     testId: 'test-lft',
-    testSlug: 'liver-function-test',
+    testSlug: 'liver-function-test-lft',
     synonyms: [
       'lft',
       'liver function test',
@@ -62,9 +62,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Kidney Function Test (KFT)',
-    testId: 'test-kft',
-    testSlug: 'kidney-function-test',
+    canonicalName: 'Kidney Function Test (KFT with eGFR)',
+    testId: 'test-kft-egfr',
+    testSlug: 'kidney-function-test-kft-egfr',
     synonyms: [
       'kft',
       'rft',
@@ -78,9 +78,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Thyroid Profile (T3, T4, TSH)',
+    canonicalName: 'Thyroid Profile Total (T3, T4, TSH)',
     testId: 'test-thyroid-profile',
-    testSlug: 'thyroid-profile',
+    testSlug: 'thyroid-profile-total',
     synonyms: [
       'thyroid profile',
       'tft',
@@ -93,9 +93,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Blood Sugar Fasting (Glucose)',
+    canonicalName: 'Blood Glucose (Fasting Blood Sugar / FBS)',
     testId: 'test-sugar-fasting',
-    testSlug: 'sugar-fasting',
+    testSlug: 'blood-glucose-fasting',
     synonyms: [
       'sugar fasting',
       'fbs',
@@ -108,9 +108,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'HbA1c (Glycated Hemoglobin)',
+    canonicalName: 'HbA1c (Glycated Hemoglobin) with eAG',
     testId: 'test-hba1c',
-    testSlug: 'hba1c',
+    testSlug: 'hba1c-glycated-hemoglobin',
     synonyms: [
       'hba1c',
       'glycated hemoglobin',
@@ -121,9 +121,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Urine Routine & Microscopy',
+    canonicalName: 'Urine Routine & Microscopic Examination (R/M)',
     testId: 'test-urine-routine',
-    testSlug: 'urine-routine',
+    testSlug: 'urine-routine-and-microscopy',
     synonyms: [
       'urine routine',
       'urine r/m',
@@ -138,9 +138,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Serum Calcium',
+    canonicalName: 'Serum Calcium (Total)',
     testId: 'test-serum-calcium',
-    testSlug: 'serum-calcium',
+    testSlug: 'serum-calcium-total',
     synonyms: [
       'serum calcium',
       's calcium',
@@ -152,9 +152,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Vitamin D (25-Hydroxy)',
+    canonicalName: 'Vitamin D (25-Hydroxy / 25-OH)',
     testId: 'test-vitamin-d',
-    testSlug: 'vitamin-d',
+    testSlug: 'vitamin-d-25-hydroxy',
     synonyms: [
       'vitamin d',
       'vit d',
@@ -169,7 +169,7 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
   {
     canonicalName: 'Vitamin B12 (Cyanocobalamin)',
     testId: 'test-vitamin-b12',
-    testSlug: 'vitamin-b12',
+    testSlug: 'vitamin-b12-cyanocobalamin',
     synonyms: [
       'vitamin b12',
       'vit b12',
@@ -180,9 +180,9 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'C-Reactive Protein (CRP) Quantitative',
-    testId: 'test-crp',
-    testSlug: 'c-reactive-protein',
+    canonicalName: 'C-Reactive Protein (CRP Quantitative)',
+    testId: 'test-crp-quantitative',
+    testSlug: 'c-reactive-protein-crp',
     synonyms: [
       'crp',
       'c-reactive protein',
@@ -192,13 +192,14 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     ],
   },
   {
-    canonicalName: 'Widal Test (Slide & Tube Agglutination)',
-    testId: 'test-widal',
-    testSlug: 'widal-test',
+    canonicalName: 'Typhi Dot (Salmonella Typhi-IgG and IgM)',
+    testSlug: 'typhi-dot-salmonella-typhi-igg-and-igm',
     synonyms: [
       'widal',
       'widal test',
       'typhoid test',
+      'typhi dot',
+      'typhidot',
       'enteric fever test',
       'widal agglutination',
     ],
@@ -218,15 +219,29 @@ const SYNONYM_DICTIONARY: SynonymEntry[] = [
     isPanel: true,
   },
   {
-    canonicalName: 'Full Body Health Checkup (75 Parameters)',
-    packageId: 'pkg-full-body',
-    packageSlug: 'full-body-health-checkup',
+    canonicalName: 'Platinum Health Package',
+    packageId: 'pkg-advanced-health',
+    packageSlug: 'advanced-health-package',
     synonyms: [
+      'platinum health package',
+      'advanced health package',
       'full body checkup',
       'full body health checkup',
       'complete body checkup',
       'annual health checkup',
       'full body',
+    ],
+    isPanel: true,
+  },
+  {
+    canonicalName: 'Cardiac Health Profile',
+    packageId: 'pkg-cardiac-health',
+    packageSlug: 'cardiac-health-profile',
+    synonyms: [
+      'cardiac health profile',
+      'cardiac package',
+      'heart checkup',
+      'heart profile',
     ],
     isPanel: true,
   },
@@ -356,6 +371,30 @@ export function matchPhraseToCatalogue(phrase: string): PrescriptionTestMatch {
     }
   }
 
+  // 2b. Dynamic Matching against full 137+ Clinical Tests Catalog
+  if (clean.length >= 3) {
+    const dynamicTestMatch = INITIAL_TESTS.find((t) => {
+      if (!t.isActive) return false;
+      const tNorm = normalizeText(t.name);
+      return tNorm.includes(clean) || clean.includes(tNorm) || (t.shortCode && normalizeText(t.shortCode) === clean);
+    });
+    if (dynamicTestMatch) {
+      return {
+        id: matchId,
+        originalText: phrase,
+        matchedTestId: dynamicTestMatch.id,
+        matchedTestSlug: dynamicTestMatch.slug,
+        matchedTestName: dynamicTestMatch.name,
+        category: dynamicTestMatch.category,
+        confidence: 0.82,
+        price: dynamicTestMatch.discountedPrice ?? dynamicTestMatch.price,
+        isConfirmed: true,
+        status: 'auto_matched',
+        requiresManualVerification: false,
+      };
+    }
+  }
+
   // 3. Known diagnostic terms not in our direct catalogue (Radiology, MRI, Ultrasound, Biopsy)
   const nonLabTerms = [
     'x-ray',
@@ -416,14 +455,16 @@ function buildMatchResult(
   let price = 0;
   let category = 'diagnostic';
 
-  if (entry.testId) {
-    const test = INITIAL_TESTS.find((t) => t.id === entry.testId || t.slug === entry.testSlug);
+  let matchedTestId = entry.testId;
+  if (entry.testId || entry.testSlug) {
+    const test = INITIAL_TESTS.find((t) => (entry.testId && t.id === entry.testId) || (entry.testSlug && t.slug === entry.testSlug));
     if (test) {
       price = test.discountedPrice ?? test.price;
       category = test.category;
+      matchedTestId = test.id;
     }
-  } else if (entry.packageId) {
-    const pkg = INITIAL_PACKAGES.find((p) => p.id === entry.packageId || p.slug === entry.packageSlug);
+  } else if (entry.packageId || entry.packageSlug) {
+    const pkg = INITIAL_PACKAGES.find((p) => (entry.packageId && p.id === entry.packageId) || (entry.packageSlug && p.slug === entry.packageSlug));
     if (pkg) {
       price = pkg.offerPrice;
       category = 'package';
@@ -433,7 +474,7 @@ function buildMatchResult(
   return {
     id,
     originalText,
-    matchedTestId: entry.testId,
+    matchedTestId,
     matchedTestSlug: entry.testSlug,
     matchedPackageId: entry.packageId,
     matchedPackageSlug: entry.packageSlug,

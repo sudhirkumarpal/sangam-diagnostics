@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/packages',
     '/packages/basic-health-package',
     '/tests',
+    '/rate-list',
     '/offers',
     '/track',
     '/reports',

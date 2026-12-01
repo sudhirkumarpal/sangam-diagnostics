@@ -85,7 +85,7 @@ export function Footer() {
                   className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3 h-3 text-[#00a896]" />
-                  <span>Basic Health Package (₹799 Only)</span>
+                  <span>Basic Health Package (₹999 Only)</span>
                 </Link>
               </li>
               <li>
@@ -94,7 +94,7 @@ export function Footer() {
                   className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3 h-3 text-[#00a896]" />
-                  <span>Advanced Health Package (₹1,499)</span>
+                  <span>Platinum Health Package (₹1,499)</span>
                 </Link>
               </li>
               <li>
@@ -103,7 +103,7 @@ export function Footer() {
                   className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3 h-3 text-[#00a896]" />
-                  <span>Cardiac Health Profile (₹1,299)</span>
+                  <span>Cardiac Health Profile (₹2,499)</span>
                 </Link>
               </li>
               <li>
@@ -112,7 +112,7 @@ export function Footer() {
                   className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3 h-3 text-[#00a896]" />
-                  <span>Hair Treatment Screening — Men (₹2,499)</span>
+                  <span>Hair Fall Screening — Men (₹2,499)</span>
                 </Link>
               </li>
               <li>
@@ -121,13 +121,19 @@ export function Footer() {
                   className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3 h-3 text-[#00a896]" />
-                  <span>Hair Treatment Screening — Women (₹2,499)</span>
+                  <span>Hair Fall Screening — Women (₹2,499)</span>
                 </Link>
               </li>
               <li>
                 <Link href="/packages" className="hover:text-cyan-300 transition-colors flex items-center gap-1.5 text-cyan-400 font-semibold pt-1">
                   <ArrowRight className="w-3 h-3" />
                   <span>View All Health Packages</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/rate-list" className="hover:text-amber-300 transition-colors flex items-center gap-1.5 text-amber-300 font-bold">
+                  <ArrowRight className="w-3 h-3" />
+                  <span>Complete Rate List (1-Page Tariff)</span>
                 </Link>
               </li>
             </ul>

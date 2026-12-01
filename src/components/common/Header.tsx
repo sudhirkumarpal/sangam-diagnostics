@@ -37,8 +37,9 @@ export function Header() {
       badge: '₹999 Deals',
     },
     { label: 'All Tests', href: '/tests' },
+    { label: 'Rate List', href: '/rate-list' },
     {
-      label: 'Upload Prescription',
+      label: 'Upload Rx',
       href: '/prescription-upload',
       badge: 'AI Price',
     },
@@ -135,14 +136,14 @@ export function Header() {
           <Logo size="md" />
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-semibold transition-colors relative py-1 flex items-center gap-1.5 ${
+                  className={`text-xs 2xl:text-sm font-semibold whitespace-nowrap transition-colors relative py-1 flex items-center gap-1 ${
                     isActive
                       ? 'text-[#0b3866] font-bold border-b-2 border-[#00a896]'
                       : 'text-slate-700 hover:text-[#0b3866]'

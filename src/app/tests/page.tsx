@@ -1,17 +1,14 @@
 'use client';
 
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   Search,
-  Filter,
   CheckCircle2,
-  Calendar,
   Clock,
   FlaskConical,
   Droplet,
-  ArrowRight,
-  Plus,
   Sparkles,
   ShieldCheck,
   Activity,
@@ -25,17 +22,13 @@ import {
   ShoppingCart,
   X,
   Layers,
-  FileText,
-  ChevronDown,
-  ChevronUp,
-  Info,
   Check,
+  FileSpreadsheet,
 } from 'lucide-react';
-import { INITIAL_TESTS, TEST_CATEGORIES, INITIAL_PACKAGES } from '@/lib/data';
+import { INITIAL_TESTS, TEST_CATEGORIES } from '@/lib/data';
 import { useCart } from '@/context/CartContext';
 import { CallbackModal } from '@/components/common/CallbackModal';
 
-// Icon resolver for Meditest risk areas
 function getCategoryIcon(slug: string) {
   switch (slug) {
     case 'thyroid':
@@ -95,10 +88,14 @@ function ShieldAlertIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export default function TestsCataloguePage() {
+function TestsCatalogueContent() {
+  const searchParams = useSearchParams();
+  const initialCat = searchParams.get('category') || 'all';
+  const initialQ = searchParams.get('q') || '';
+
   const { addItem, bookNow } = useCart();
-  const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [search, setSearch] = useState(initialQ);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCat);
   const [sampleFilter, setSampleFilter] = useState<'all' | 'blood' | 'urine' | 'stool' | 'swab'>('all');
   const [fastingFilter, setFastingFilter] = useState<'all' | 'fasting' | 'non-fasting'>('all');
   const [sortBy, setSortBy] = useState<'recommended' | 'price_asc' | 'price_desc' | 'name_asc'>('recommended');
@@ -107,10 +104,17 @@ export default function TestsCataloguePage() {
 
   const testsListRef = useRef<HTMLDivElement>(null);
 
+  // Sync URL ?category= if user navigates from another page
+  useEffect(() => {
+    const paramCat = searchParams.get('category');
+    if (paramCat) {
+      setSelectedCategory(paramCat);
+    }
+  }, [searchParams]);
+
   const handleSelectRiskArea = (slug: string) => {
     setSelectedCategory(slug);
     setSearch('');
-    // Smooth scroll to test list
     if (testsListRef.current) {
       testsListRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -144,7 +148,6 @@ export default function TestsCataloguePage() {
 
   const filteredTests = useMemo(() => {
     return INITIAL_TESTS.filter((test) => {
-      // Search matching: name, category, parameters, description, and price!
       const q = search.trim().toLowerCase();
       if (q) {
         const matchName = test.name.toLowerCase().includes(q);
@@ -165,25 +168,18 @@ export default function TestsCataloguePage() {
         }
       }
 
-      // Category matching
       if (selectedCategory !== 'all') {
-        if (test.category !== selectedCategory) {
-          // Special fallback grouping
-          if (selectedCategory === 'diabetes-kidney') {
-            if (test.category !== 'diabetes-kidney' && test.category !== 'diabetes' && test.category !== 'kidney-function') {
-              return false;
-            }
-          } else if (selectedCategory === 'heart-hypertension') {
-            if (test.category !== 'heart-hypertension' && test.category !== 'lipid-profile') {
-              return false;
-            }
-          } else {
-            return false;
-          }
+        const matchesPrimary = test.category === selectedCategory;
+        const matchesMulti = test.categories?.includes(selectedCategory);
+        const matchesLegacyFallback =
+          (selectedCategory === 'diabetes-kidney' && (test.category === 'diabetes' || test.category === 'kidney-function')) ||
+          (selectedCategory === 'heart-hypertension' && test.category === 'lipid-profile');
+
+        if (!matchesPrimary && !matchesMulti && !matchesLegacyFallback) {
+          return false;
         }
       }
 
-      // Sample type matching
       if (sampleFilter !== 'all') {
         const sType = test.sampleType.toLowerCase();
         if (sampleFilter === 'blood' && !sType.includes('blood')) return false;
@@ -192,7 +188,6 @@ export default function TestsCataloguePage() {
         if (sampleFilter === 'swab' && !sType.includes('swab')) return false;
       }
 
-      // Fasting filter
       if (fastingFilter === 'fasting' && !test.fastingRequired) return false;
       if (fastingFilter === 'non-fasting' && test.fastingRequired) return false;
 
@@ -207,27 +202,29 @@ export default function TestsCataloguePage() {
     });
   }, [search, selectedCategory, sampleFilter, fastingFilter, sortBy]);
 
-  // Compute test counts for each category
+  // Compute accurate multi-category counts dynamically
   const categoryCounts = useMemo(() => {
     const map: Record<string, number> = {};
     INITIAL_TESTS.forEach((t) => {
-      map[t.category] = (map[t.category] || 0) + 1;
+      const uniqueCats = new Set<string>([t.category, ...(t.categories || [])]);
+      uniqueCats.forEach((c) => {
+        map[c] = (map[c] || 0) + 1;
+      });
     });
     return map;
   }, []);
 
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* Meditest-style Top Breadcrumb & Hero Banner */}
+      {/* Top Breadcrumb & Hero Banner */}
       <section className="bg-gradient-to-r from-[#071d36] via-[#0b3866] to-[#0d477e] text-white py-10 px-4 border-b border-blue-900/40">
         <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-blue-200 mb-3">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span>&gt;</span>
-            <span className="text-cyan-300 font-semibold">Test / Packages</span>
+            <span className="text-cyan-300 font-semibold">All Tests &amp; Risk Areas</span>
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -237,15 +234,21 @@ export default function TestsCataloguePage() {
                 <span>NABL Accredited Diagnostic Laboratory (MC-7078)</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                Sangam Test & Diagnostic Packages
+                Sangam Test &amp; Diagnostic Packages
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-                Accredited, fully automated & completely barcoded laboratory. Over 140+ individual clinical investigations and health checkup profiles with transparent pricing and free home sample collection.
+                Accredited, fully automated &amp; completely barcoded laboratory. {INITIAL_TESTS.length} certified clinical investigations and specialized profiles across 22 medical risk areas with transparent pricing and free home collection.
               </p>
             </div>
 
-            {/* Quick Actions */}
             <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+              <Link
+                href="/rate-list"
+                className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-md transition-all flex items-center gap-2"
+              >
+                <FileSpreadsheet className="w-4 h-4" />
+                <span>1-Page Rate List</span>
+              </Link>
               <Link
                 href="/prescription-upload"
                 className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-[#00a896] hover:from-teal-600 hover:to-[#008f80] text-white text-xs sm:text-sm font-bold shadow-md transition-all flex items-center gap-2"
@@ -259,12 +262,12 @@ export default function TestsCataloguePage() {
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-2"
               >
                 <Phone className="w-4 h-4 text-cyan-300" />
-                <span>Request Free Callback</span>
+                <span>Request Callback</span>
               </button>
             </div>
           </div>
 
-          {/* Meditest Integrated Full-Width Search Toolbar */}
+          {/* Integrated Search Toolbar */}
           <div className="mt-8">
             <div className="relative max-w-4xl">
               <div className="relative flex items-center bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
@@ -275,7 +278,7 @@ export default function TestsCataloguePage() {
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search for Test/Package( KFT, Full Body, Thyroid, Sugar, Dengue, CBC, Calcium, ₹299 etc.)"
+                  placeholder="Search for Test/Package( KFT, Full Body, Thyroid, Sugar, Dengue, CBC, Calcium, ₹199, ₹299 etc.)"
                   className="w-full py-4 pl-3 pr-10 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none"
                 />
                 {search && (
@@ -291,17 +294,16 @@ export default function TestsCataloguePage() {
               </div>
             </div>
 
-            {/* Quick Search Chips */}
             <div className="flex flex-wrap items-center gap-2 mt-3 text-xs">
               <span className="text-blue-200 font-semibold">Popular Searches:</span>
               {[
-                'Thyroid Profile',
-                'CBC & ESR',
+                'TSH',
+                'CBC',
                 'Lipid Profile',
-                'KFT Test',
+                'KFT',
                 'LFT',
                 'HbA1c',
-                'Vitamin D3',
+                'Vitamin D',
                 'Vitamin B12',
                 'Dengue',
                 'Urine Routine',
@@ -322,7 +324,7 @@ export default function TestsCataloguePage() {
         </div>
       </section>
 
-      {/* Meditest "Test(s)/Package(s) by Risk Areas" Section */}
+      {/* Test(s)/Package(s) by Risk Areas Section */}
       <section className="py-10 px-4 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
@@ -330,12 +332,11 @@ export default function TestsCataloguePage() {
               Test(s)/Package(s) by Risk Areas:
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Select any organ profile or clinical risk area below to view dedicated laboratory tests and packages.
+              Select any organ profile or clinical risk area below to view dedicated laboratory tests and profiles.
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-            {/* Card 1: Most Popular Health Packages */}
             <Link
               href="/packages"
               className="group p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 hover:border-amber-400 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center justify-between"
@@ -351,7 +352,6 @@ export default function TestsCataloguePage() {
               </span>
             </Link>
 
-            {/* 22 Risk Area Cards */}
             {TEST_CATEGORIES.map((cat) => {
               const count = categoryCounts[cat.slug] || 0;
               const isSelected = selectedCategory === cat.slug;
@@ -374,7 +374,7 @@ export default function TestsCataloguePage() {
                       {cat.name}
                     </h3>
                     <span className="text-[10px] text-slate-500 font-medium block mt-0.5">
-                      {count > 0 ? `${count} Tests` : 'Clinical Profile'}
+                      {count} Tests Available
                     </span>
                   </div>
                   <span className="text-[11px] font-bold text-[#00a896] mt-2 group-hover:underline flex items-center gap-0.5">
@@ -389,10 +389,8 @@ export default function TestsCataloguePage() {
 
       {/* Main Tests Directory & Catalog */}
       <section ref={testsListRef} className="py-10 px-4 max-w-7xl mx-auto">
-        {/* Filter and Control Bar */}
         <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            {/* Left: Total matching tests counter */}
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-base sm:text-lg font-black text-[#0b3866]">
@@ -409,9 +407,7 @@ export default function TestsCataloguePage() {
               </p>
             </div>
 
-            {/* Right: Sort and Reset */}
             <div className="flex flex-wrap items-center gap-3">
-              {/* Category dropdown */}
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
@@ -425,7 +421,6 @@ export default function TestsCataloguePage() {
                 ))}
               </select>
 
-              {/* Sample Type dropdown */}
               <select
                 value={sampleFilter}
                 onChange={(e) => setSampleFilter(e.target.value as any)}
@@ -438,18 +433,16 @@ export default function TestsCataloguePage() {
                 <option value="swab">Swab / Culture</option>
               </select>
 
-              {/* Fasting dropdown */}
               <select
                 value={fastingFilter}
                 onChange={(e) => setFastingFilter(e.target.value as any)}
                 className="text-xs font-semibold px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#00a896]"
               >
-                <option value="all">Fasting & Non-Fasting</option>
+                <option value="all">Fasting &amp; Non-Fasting</option>
                 <option value="fasting">Fasting Required</option>
                 <option value="non-fasting">No Fasting Required</option>
               </select>
 
-              {/* Sort by */}
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
@@ -479,7 +472,6 @@ export default function TestsCataloguePage() {
           </div>
         </div>
 
-        {/* Tests Grid */}
         {filteredTests.length === 0 ? (
           <div className="bg-white p-12 text-center rounded-2xl border border-slate-200">
             <FlaskConical className="w-12 h-12 text-slate-300 mx-auto mb-3" />
@@ -521,7 +513,6 @@ export default function TestsCataloguePage() {
                   key={test.id}
                   className="bg-white rounded-2xl border border-slate-200 hover:border-[#00a896] hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden group"
                 >
-                  {/* Top Header */}
                   <div className="p-5 pb-3">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0b3866] text-[11px] font-bold border border-blue-100 flex items-center gap-1">
@@ -546,15 +537,22 @@ export default function TestsCataloguePage() {
                       {test.clinicalSignificance || test.description}
                     </p>
 
-                    {/* Metadata Chips */}
-                    <div className="mt-3.5 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+                    {test.parameters && test.parameters.length > 0 && (
+                      <div className="mt-2.5 text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100 line-clamp-1">
+                        <strong className="text-[#0b3866]">{test.parametersCount} {test.parametersCount === 1 ? 'Parameter' : 'Parameters'}:</strong>{' '}
+                        {test.parameters.slice(0, 3).join(', ')}
+                        {test.parameters.length > 3 ? '...' : ''}
+                      </div>
+                    )}
+
+                    <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
                       <div className="flex items-center gap-1.5">
                         <Droplet className="w-3.5 h-3.5 text-rose-500 flex-shrink-0" />
                         <span className="truncate">{test.sampleType}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
-                        <span>{test.reportDeliveryHours || 12} Hrs Turnaround</span>
+                        <span>{test.reportDeliveryHours || 12} Hrs Report</span>
                       </div>
                       <div className="flex items-center gap-1.5 col-span-2">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
@@ -567,7 +565,6 @@ export default function TestsCataloguePage() {
                     </div>
                   </div>
 
-                  {/* Bottom Price & Action Footer */}
                   <div className="p-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-3">
                     <div>
                       <div className="text-[10px] uppercase font-bold text-slate-400">Offer Price</div>
@@ -613,19 +610,19 @@ export default function TestsCataloguePage() {
         )}
       </section>
 
-      {/* Meditest "Why choose MediTest / Sangam Diagnostics ?" Trust Section */}
+      {/* Why Choose Sangam Diagnostics Trust Section */}
       <section className="bg-white py-14 px-4 border-t border-slate-200">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2 border border-emerald-200">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>4.9 Based on 10,000+ Patient Reviews across Delhi NCR</span>
+              <span>NABL Quality Accredited • Automated Pathology Lab in Delhi NCR</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0b3866]">
               Why Choose Sangam Diagnostics ?
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
-              Accredited, fully automated & completely barcoded laboratory with zero commission and money-back accuracy guarantee.
+              Accredited, fully automated &amp; completely barcoded laboratory with transparent reporting and ethical pricing.
             </p>
           </div>
 
@@ -635,7 +632,7 @@ export default function TestsCataloguePage() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-base text-[#0b3866] mb-1">
-                NABL Certified Labs & High-End Machines
+                NABL Certified Labs &amp; High-End Machines
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Operating with Certificate No. MC-7078. 100% automated analyzers with complete barcoding of specimens, eliminating any risk of sample mix-up.
@@ -647,7 +644,7 @@ export default function TestsCataloguePage() {
                 <Award className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-base text-[#0b3866] mb-1">
-                Senior MD Pathologists & Expert Phlebotomists
+                Senior MD Pathologists &amp; Expert Phlebotomists
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Reports validated by Dr. Anil Gupta (M.D. Path, Regd. 5015) and qualified clinical biochemists. Free home sample collection by trained technicians.
@@ -659,20 +656,19 @@ export default function TestsCataloguePage() {
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-base text-[#0b3866] mb-1">
-                BIG NO to Commissions & Cuts
+                BIG NO to Commissions &amp; Cuts
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                We believe in ethical, honest healthcare. Honest transparent test prices, 12–14 hr online report delivery on WhatsApp, and zero hidden home visit fees.
+                We believe in ethical, honest healthcare. Transparent rate list pricing, 12–14 hr online report delivery on WhatsApp, and zero hidden home visit fees.
               </p>
             </div>
           </div>
 
-          {/* Quick Contact & Branch Footprint */}
           <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-blue-900 to-[#0b3866] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
             <div>
               <h3 className="text-lg font-bold">Need assistance choosing the right test or profile?</h3>
               <p className="text-xs text-blue-200 mt-1">
-                Our clinical advisers are available 7:00 AM to 8:00 PM (All Days). Free sample collection in Delhi & Greater Noida.
+                Our clinical advisers are available 06:30 AM to 08:30 PM (All Days). Free sample collection in Delhi &amp; Greater Noida.
               </p>
             </div>
 
@@ -696,8 +692,15 @@ export default function TestsCataloguePage() {
         </div>
       </section>
 
-      {/* Callback Modal */}
       {isCallbackOpen && <CallbackModal isOpen={isCallbackOpen} onClose={() => setIsCallbackOpen(false)} />}
     </div>
+  );
+}
+
+export default function TestsCataloguePage() {
+  return (
+    <Suspense fallback={<div className="p-16 text-center text-xs text-slate-500">Loading Diagnostic Tests Catalogue...</div>}>
+      <TestsCatalogueContent />
+    </Suspense>
   );
 }

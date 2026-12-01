@@ -26,8 +26,8 @@ export default function PackagesPage() {
 
   const filtered = INITIAL_PACKAGES.filter((pkg) => {
     if (filterType === 'all') return true;
-    if (filterType === 'basic_cardiac') return pkg.offerPrice <= 1300;
-    if (filterType === 'advanced') return pkg.slug.includes('advanced');
+    if (filterType === 'basic_platinum') return pkg.offerPrice <= 1499;
+    if (filterType === 'cardiac') return pkg.slug === 'cardiac-health-profile';
     if (filterType === 'hair') return pkg.slug.includes('hair');
     return true;
   }).sort((a, b) => {
@@ -42,7 +42,7 @@ export default function PackagesPage() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-bold text-[#00a896] uppercase tracking-wider">
-            Preventive & Diagnostic Checkups
+            Preventive &amp; Diagnostic Checkups
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-[#0b3866] mt-1">
             Health Check-up Packages
@@ -50,6 +50,15 @@ export default function PackagesPage() {
           <p className="text-xs sm:text-sm text-slate-500 mt-2">
             Certified pathology profiles designed for regular wellness, early disease detection, and organ screening with complimentary home sample collection.
           </p>
+          <div className="mt-4 flex justify-center">
+            <Link
+              href="/rate-list"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs rounded-xl transition-colors border border-amber-200"
+            >
+              <span>Compare All Packages &amp; Tests in 1-Page Rate List</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Meditest Search Bar */}
@@ -68,9 +77,9 @@ export default function PackagesPage() {
             </span>
             {[
               { id: 'all', label: 'All Packages (5)' },
-              { id: 'basic_cardiac', label: 'Basic & Cardiac (₹799 - ₹1,299)' },
-              { id: 'advanced', label: 'Advanced Health (₹1,499)' },
-              { id: 'hair', label: 'Hair Treatment (₹2,499)' },
+              { id: 'basic_platinum', label: 'Basic & Platinum (₹999 - ₹1,499)' },
+              { id: 'cardiac', label: 'Cardiac Health Profile (₹2,499)' },
+              { id: 'hair', label: 'Hair Fall Screening (₹2,499)' },
             ].map((btn) => (
               <button
                 key={btn.id}

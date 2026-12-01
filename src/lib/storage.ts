@@ -336,6 +336,13 @@ export function getDatabase(): DatabaseSchema {
       memoryDb = JSON.parse(data);
       if (memoryDb) {
         if (!memoryDb.prescriptions) memoryDb.prescriptions = [];
+        // Sync catalogue if code incorporates new tests or updated packages
+        if (!memoryDb.tests || memoryDb.tests.length !== INITIAL_TESTS.length) {
+          memoryDb.tests = [...INITIAL_TESTS];
+        }
+        if (!memoryDb.packages || memoryDb.packages.length !== INITIAL_PACKAGES.length) {
+          memoryDb.packages = [...INITIAL_PACKAGES];
+        }
         if (!memoryDb.quotations || memoryDb.quotations.length === 0) {
           memoryDb.quotations = getInitialDatabase().quotations;
         }
@@ -905,7 +912,7 @@ export function createLead(data: Partial<Lead>): Lead {
     interestDescription: data.interestDescription || 'General diagnostic test inquiry',
     packageOrTestId: data.packageOrTestId,
     packageOrTestName: data.packageOrTestName,
-    estimatedValue: data.estimatedValue || 799,
+    estimatedValue: data.estimatedValue || 999,
     notes: data.notes || 'Ingested automatically through omnichannel gateway.',
     createdAt: now,
     lastContactedAt: now,

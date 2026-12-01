@@ -21,7 +21,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Sangam Diagnostics | Accuracy | Clarity | Reliable Results',
   description:
-    'NABL Accredited Diagnostic Laboratory (Certificate MC-7078). Book Basic Health Package at ₹999, Full Body Health Checkup at ₹1,399, Hair Fall Screening & 100+ diagnostic tests. Free home sample collection in Delhi, Greater Noida, and NCR. Call 7982348151.',
+    'NABL Accredited Diagnostic Laboratory (Certificate MC-7078). Book Basic Health Package at ₹999, Platinum Health Package at ₹1,499, Cardiac Health Profile & Hair Fall Screening at ₹2,499 & 135+ diagnostic tests. Free home sample collection in Delhi, Greater Noida, and NCR. Call 7982348151.',
   keywords: [
     'Sangam Diagnostics',
     'blood test at home',

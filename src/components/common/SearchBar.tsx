@@ -31,14 +31,16 @@ interface SearchBarProps {
 
 const POPULAR_SEARCHES = [
   'Basic Health Package',
-  'Advanced Health Package',
+  'Platinum Health Package',
   'Cardiac Health Profile',
-  'Hair Treatment Screening',
+  'Hair Fall Screening',
+  'TSH Test',
   'CBC & ESR',
   'Lipid Profile',
   'KFT (Kidney)',
   'LFT (Liver)',
   'Thyroid Profile',
+  'Dengue NS1',
   'HbA1c',
   'Vitamin D',
   'Vitamin B12',
@@ -166,7 +168,10 @@ export function SearchBar({
       if (!t.isActive) return false;
       const matchName = t.name.toLowerCase().includes(q);
       const matchCode = t.shortCode?.toLowerCase().includes(q);
-      const matchCat = t.categoryLabel.toLowerCase().includes(q);
+      const matchCat =
+        t.categoryLabel.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q) ||
+        t.categories?.some((c) => c.toLowerCase().includes(q));
       const matchDesc = t.description.toLowerCase().includes(q);
       const matchSig = t.clinicalSignificance.toLowerCase().includes(q);
       const matchParams = t.parameters.some((param) => param.toLowerCase().includes(q));
@@ -443,13 +448,22 @@ export function SearchBar({
                     <Phone className="w-3 h-3" /> Call Mr. Aryan Saini: 8796645850
                   </a>
                 </div>
-                <Link
-                  href="/prescription-upload"
-                  className="font-bold text-[#0b3866] hover:text-[#00a896] flex items-center gap-1"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <FileUp className="w-3 h-3" /> Upload Prescription
-                </Link>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/rate-list"
+                    className="font-bold text-[#00a896] hover:underline flex items-center gap-1"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Rate List
+                  </Link>
+                  <Link
+                    href="/prescription-upload"
+                    className="font-bold text-[#0b3866] hover:text-[#00a896] flex items-center gap-1"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <FileUp className="w-3 h-3" /> Upload Prescription
+                  </Link>
+                </div>
               </div>
             </div>
           )}

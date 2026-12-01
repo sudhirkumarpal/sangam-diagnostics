@@ -36,10 +36,10 @@ export default function LocationsPage() {
           <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-3 relative overflow-hidden">
             <div className="flex items-center justify-between">
               <span className="px-3 py-1 bg-teal-50 text-[#00a896] text-xs font-bold rounded-full">
-                Collection Centre & Camp Hub
+                Collection Centre &amp; Camp Hub
               </span>
               <span className="text-xs font-black text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">
-                Camp: ₹1000 Package
+                Offer: ₹999 Basic Package
               </span>
             </div>
             <h2 className="text-xl font-bold text-[#0b3866]">Greater Noida Collection Centre</h2>
@@ -53,10 +53,10 @@ export default function LocationsPage() {
             </div>
             <div className="pt-2">
               <Link
-                href="/packages/full-body-package-1000"
+                href="/packages/basic-health-package"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a896] hover:underline"
               >
-                <span>View ₹1000 Full Body Camp Package & Poster</span>
+                <span>View ₹999 Basic Health Package &amp; Brochure</span>
                 <span>→</span>
               </Link>
             </div>
