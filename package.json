@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:hostycare": "next build && node scripts/build-hostycare.mjs",
     "start": "next start",
     "lint": "eslint"
   },
