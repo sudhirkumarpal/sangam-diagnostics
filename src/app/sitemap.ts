@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { INITIAL_PACKAGES, INITIAL_TESTS } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://sangamdiagnostics.in';
+  const baseUrl = 'https://www.sangamdiagnostics.com';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     '',

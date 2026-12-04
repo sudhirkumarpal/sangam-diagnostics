@@ -131,12 +131,12 @@ export function Header() {
         </div>
 
         {/* Main Navigation Bar */}
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 xl:gap-3">
           {/* Logo */}
           <Logo size="md" />
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5">
+          <nav className="hidden xl:flex items-center gap-3 2xl:gap-4">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (

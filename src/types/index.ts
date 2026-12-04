@@ -38,6 +38,8 @@ export interface DiagnosticTest {
   category: TestCategorySlug;
   categoryLabel: string;
   categories?: string[];
+  rateListPage?: 1 | 2 | 3 | 4;
+  rateListOrder?: number;
   description: string;
   price: number;
   discountedPrice?: number;

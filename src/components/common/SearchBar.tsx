@@ -34,16 +34,18 @@ const POPULAR_SEARCHES = [
   'Platinum Health Package',
   'Cardiac Health Profile',
   'Hair Fall Screening',
-  'TSH Test',
-  'CBC & ESR',
+  'CBC',
+  'LFT',
+  'KFT',
   'Lipid Profile',
-  'KFT (Kidney)',
-  'LFT (Liver)',
   'Thyroid Profile',
-  'Dengue NS1',
-  'HbA1c',
-  'Vitamin D',
+  'TSH',
+  'Vitamin D3',
   'Vitamin B12',
+  'Iron Studies',
+  'HBA1C',
+  'Dengue NS1 Antigen',
+  'S. AMH',
 ];
 
 export function SearchBar({
@@ -142,19 +144,22 @@ export function SearchBar({
     if (!q) {
       return { matchedPackages: [], matchedTests: [], allResults: [] };
     }
+    const norm = (val: string) =>
+      val.toLowerCase().replace(/β/g, 'beta').replace(/[-\s]+/g, ' ').trim();
+    const normQ = norm(q);
 
     const packages = INITIAL_PACKAGES.filter((p) => {
       if (!p.isActive) return false;
-      const matchName = p.name.toLowerCase().includes(q);
-      const matchSub = p.subtitle.toLowerCase().includes(q);
-      const matchDesc = p.description.toLowerCase().includes(q);
-      const matchTag = p.tag?.toLowerCase().includes(q);
-      const matchInclusions = p.inclusionsSummary.some((inc) => inc.toLowerCase().includes(q));
+      const matchName = norm(p.name).includes(normQ);
+      const matchSub = norm(p.subtitle).includes(normQ);
+      const matchDesc = norm(p.description).includes(normQ);
+      const matchTag = p.tag ? norm(p.tag).includes(normQ) : false;
+      const matchInclusions = p.inclusionsSummary.some((inc) => norm(inc).includes(normQ));
       const matchTests = p.includedTests.some(
         (t) =>
-          t.name.toLowerCase().includes(q) ||
-          t.description.toLowerCase().includes(q) ||
-          t.parameters.some((param) => param.toLowerCase().includes(q))
+          norm(t.name).includes(normQ) ||
+          norm(t.description).includes(normQ) ||
+          t.parameters.some((param) => norm(param).includes(normQ))
       );
       const matchPrice =
         p.offerPrice.toString().includes(q) ||
@@ -166,15 +171,15 @@ export function SearchBar({
 
     const tests = INITIAL_TESTS.filter((t) => {
       if (!t.isActive) return false;
-      const matchName = t.name.toLowerCase().includes(q);
-      const matchCode = t.shortCode?.toLowerCase().includes(q);
+      const matchName = norm(t.name).includes(normQ);
+      const matchCode = t.shortCode ? norm(t.shortCode).includes(normQ) : false;
       const matchCat =
-        t.categoryLabel.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q) ||
-        t.categories?.some((c) => c.toLowerCase().includes(q));
-      const matchDesc = t.description.toLowerCase().includes(q);
-      const matchSig = t.clinicalSignificance.toLowerCase().includes(q);
-      const matchParams = t.parameters.some((param) => param.toLowerCase().includes(q));
+        norm(t.categoryLabel).includes(normQ) ||
+        norm(t.category).includes(normQ) ||
+        Boolean(t.categories?.some((c) => norm(c).includes(normQ)));
+      const matchDesc = norm(t.description).includes(normQ);
+      const matchSig = norm(t.clinicalSignificance).includes(normQ);
+      const matchParams = t.parameters.some((param) => norm(param).includes(normQ));
       const matchPrice =
         (t.discountedPrice ?? t.price).toString().includes(q) ||
         t.price.toString().includes(q) ||

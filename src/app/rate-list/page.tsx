@@ -6,11 +6,9 @@ import {
   Search,
   Printer,
   ShieldCheck,
-  CheckCircle2,
   Clock,
   FlaskConical,
   ShoppingCart,
-  Calendar,
   Phone,
   FileSpreadsheet,
   PackageCheck,
@@ -19,16 +17,38 @@ import {
   Check,
   Sparkles,
   Droplet,
+  ListOrdered,
+  LayoutGrid,
 } from 'lucide-react';
 import { INITIAL_PACKAGES, INITIAL_TESTS, TEST_CATEGORIES } from '@/lib/data';
 import { useCart } from '@/context/CartContext';
 import { DiagnosticTest } from '@/types';
 
+const PDF_PAGE_TITLES: Record<number, { title: string; subtitle: string }> = {
+  1: {
+    title: 'RATE LIST – PAGE 1',
+    subtitle: 'Core Pathology, Culture, Arthritis, Autoimmune, Coagulation & Pancreatic Panels (S. No. 1–27)',
+  },
+  2: {
+    title: 'RATE LIST – PAGE 2',
+    subtitle: 'Iron, Fever & Vector Profiles, Maternal Screen, Dengue, Hormonal, Cardiac & Sepsis Markers (S. No. 1–29)',
+  },
+  3: {
+    title: 'RATE LIST – PAGE 3',
+    subtitle: 'Thyroid, ANC, IgE Allergy, Hormones, TB Molecular, PSA, Renal Urine, Fertility & Viral Loads (S. No. 1–31)',
+  },
+  4: {
+    title: 'ADDITIONAL TESTS – PAGE 4',
+    subtitle: 'LDH, Cancer Tumor Markers, Bile Acid, Folic Acid, G6PD, QuantiFERON Gold, ENA, SPEP & eGFR (S. No. 1–12)',
+  },
+};
+
 export default function RateListPage() {
   const { addItem, bookNow, itemCount, subtotal } = useCart();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [typeFilter, setTypeFilter] = useState<'all' | 'packages' | 'single_tests' | 'panels'>('all');
+  const [viewMode, setViewMode] = useState<'pdf_pages' | 'category'>('pdf_pages');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'packages' | 'tests'>('all');
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
 
   const handleAdd = (type: 'package' | 'test', id: string, slug: string, name: string, price: number) => {
@@ -39,7 +59,7 @@ export default function RateListPage() {
 
   // Filtered Packages
   const filteredPackages = useMemo(() => {
-    if (typeFilter === 'single_tests' || typeFilter === 'panels') return [];
+    if (typeFilter === 'tests') return [];
     const q = searchQuery.trim().toLowerCase();
     return INITIAL_PACKAGES.filter((pkg) => {
       if (!pkg.isActive) return false;
@@ -62,9 +82,6 @@ export default function RateListPage() {
     return INITIAL_TESTS.filter((test) => {
       if (!test.isActive) return false;
 
-      if (typeFilter === 'single_tests' && test.parametersCount > 5) return false;
-      if (typeFilter === 'panels' && test.parametersCount <= 5) return false;
-
       if (selectedCategory !== 'all') {
         const matchesPrimary = test.category === selectedCategory;
         const matchesMulti = test.categories?.includes(selectedCategory);
@@ -77,6 +94,7 @@ export default function RateListPage() {
         test.name.toLowerCase().includes(q) ||
         (test.shortCode && test.shortCode.toLowerCase().includes(q)) ||
         test.categoryLabel.toLowerCase().includes(q) ||
+        test.clinicalSignificance.toLowerCase().includes(q) ||
         test.parameters.some((p) => p.toLowerCase().includes(q)) ||
         offerPrice.toString().includes(q) ||
         test.price.toString().includes(q)
@@ -84,65 +102,107 @@ export default function RateListPage() {
     });
   }, [searchQuery, selectedCategory, typeFilter]);
 
-  // Group filtered tests neatly for easy one-page reading
-  // Use primary category when viewing 'all' so every unique test appears once cleanly without clutter
-  const groupedSections = useMemo(() => {
+  // Sections for "Official Rate List Order (Pages 1–4)" OR "Grouped by Category"
+  const rateSections = useMemo<
+    {
+      key: string;
+      title: string;
+      subtitle: string;
+      rows: { displaySno: number; test: DiagnosticTest; note?: string }[];
+    }[]
+  >(() => {
+    if (viewMode === 'pdf_pages' && selectedCategory === 'all') {
+      const ironStudies = INITIAL_TESTS.find((t) => t.id === 'test-pdf-iron-studies');
+      const result: {
+        key: string;
+        title: string;
+        subtitle: string;
+        rows: { displaySno: number; test: DiagnosticTest; note?: string }[];
+      }[] = [];
+
+      [1, 2, 3, 4].forEach((pageNum) => {
+        const pageItems: { displaySno: number; test: DiagnosticTest; note?: string }[] = filteredTests
+          .filter((t) => t.rateListPage === pageNum)
+          .sort((a, b) => (a.rateListOrder || 0) - (b.rateListOrder || 0))
+          .map((t) => ({ displaySno: t.rateListOrder || 0, test: t }));
+
+        // Match Page 2 S. No. 1 (Iron Studies ₹799) cleanly when searching/viewing all
+        if (pageNum === 2 && ironStudies && filteredTests.some((t) => t.id === ironStudies.id)) {
+          pageItems.unshift({
+            displaySno: 1,
+            test: ironStudies,
+            note: 'Same as Page 1 S. No. 8',
+          });
+        }
+
+        if (pageItems.length > 0) {
+          result.push({
+            key: `page-${pageNum}`,
+            title: PDF_PAGE_TITLES[pageNum].title,
+            subtitle: PDF_PAGE_TITLES[pageNum].subtitle,
+            rows: pageItems,
+          });
+        }
+      });
+      return result;
+    }
+
+    // Category view
     if (selectedCategory !== 'all') {
       const catInfo = TEST_CATEGORIES.find((c) => c.slug === selectedCategory);
       return filteredTests.length > 0
         ? [
             {
-              slug: selectedCategory,
+              key: `cat-${selectedCategory}`,
               title: catInfo?.name || selectedCategory,
-              description: catInfo?.description || '',
-              tests: filteredTests,
+              subtitle: catInfo?.description || '',
+              rows: filteredTests.map((t, idx) => ({ displaySno: idx + 1, test: t })),
             },
           ]
         : [];
     }
 
-    const coreGroup: DiagnosticTest[] = [];
-    const sectionsMap = new Map<string, DiagnosticTest[]>();
+    const groups: {
+      key: string;
+      title: string;
+      subtitle: string;
+      rows: { displaySno: number; test: DiagnosticTest; note?: string }[];
+    }[] = [];
 
+    // Group by primary category cleanly so every unique test shows once
+    const remainingMap = new Map<string, DiagnosticTest[]>();
     filteredTests.forEach((t) => {
-      if (
-        ['haematology', 'lipid-profile', 'kidney-function', 'diabetes', 'urine-tests'].includes(t.category) &&
-        t.id.startsWith('test-') &&
-        !t.id.startsWith('test-sg-')
-      ) {
-        coreGroup.push(t);
-      } else {
-        const slug = t.category;
-        if (!sectionsMap.has(slug)) sectionsMap.set(slug, []);
-        sectionsMap.get(slug)!.push(t);
-      }
+      const c = t.category;
+      if (!remainingMap.has(c)) remainingMap.set(c, []);
+      remainingMap.get(c)!.push(t);
     });
 
-    const result: { slug: string; title: string; description: string; tests: DiagnosticTest[] }[] = [];
-
-    if (coreGroup.length > 0) {
-      result.push({
-        slug: 'core-routine',
-        title: 'Essential Routine Pathology Tests (Sangam Core Rates)',
-        description: 'Most frequently prescribed everyday pathology investigations with rapid 8–14 hr digital reporting.',
-        tests: coreGroup,
+    // Core Haematology first
+    if (remainingMap.has('haematology')) {
+      const list = remainingMap.get('haematology')!;
+      groups.push({
+        key: 'cat-haematology',
+        title: 'Haematology & Coagulation Tests',
+        subtitle: 'Complete blood count, clotting profiles (PT/INR, APTT), G6PD screening.',
+        rows: list.map((t, idx) => ({ displaySno: idx + 1, test: t })),
       });
+      remainingMap.delete('haematology');
     }
 
     TEST_CATEGORIES.forEach((cat) => {
-      const list = sectionsMap.get(cat.slug);
+      const list = remainingMap.get(cat.slug);
       if (list && list.length > 0) {
-        result.push({
-          slug: cat.slug,
+        groups.push({
+          key: `cat-${cat.slug}`,
           title: cat.name,
-          description: cat.description,
-          tests: list,
+          subtitle: cat.description,
+          rows: list.map((t, idx) => ({ displaySno: idx + 1, test: t })),
         });
       }
     });
 
-    return result;
-  }, [filteredTests, selectedCategory]);
+    return groups;
+  }, [filteredTests, selectedCategory, viewMode]);
 
   return (
     <div className="bg-slate-50 min-h-screen py-8 px-4 print:bg-white print:py-2">
@@ -157,14 +217,14 @@ export default function RateListPage() {
                   NABL Accredited (MC-7078)
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-cyan-200 text-xs font-semibold print:text-slate-700">
-                  Updated Complete Rate List ({INITIAL_PACKAGES.length} Packages &amp; {INITIAL_TESTS.length} Tests)
+                  Official Rate List ({INITIAL_PACKAGES.length} Packages &amp; {INITIAL_TESTS.length} Tests)
                 </span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-                Sangam Diagnostics — Complete Rate List
+                Sangam Diagnostics — Official Rate List
               </h1>
               <p className="text-xs sm:text-sm text-blue-100 max-w-2xl print:text-slate-600">
-                One-page transparent tariff schedule for all preventive Health Check-up Packages, specialized risk panels, and individual diagnostic blood &amp; urine tests. Free Home Sample Collection on orders ₹500+.
+                Complete transparent rate schedule across all 4 official tariff pages plus our 5 curated Health Check-up Packages. Free Home Sample Collection on orders ₹500+.
               </p>
             </div>
 
@@ -182,22 +242,22 @@ export default function RateListPage() {
                 className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition-colors flex items-center gap-2"
               >
                 <Phone className="w-4 h-4" />
-                <span>Helpline: 8796645850</span>
+                <span>Mobile: 8796645850</span>
               </a>
             </div>
           </div>
 
-          {/* Search & Quick Jump Controls */}
+          {/* Search & View Mode Controls */}
           <div className="mt-6 pt-5 border-t border-white/15 space-y-4 print:hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
               {/* Search Box */}
-              <div className="lg:col-span-6 relative">
+              <div className="lg:col-span-5 relative">
                 <Search className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Quick search rate list (e.g. Basic Health, TSH, Lipid, Dengue, 299, 999...)"
+                  placeholder="Search rate list (e.g. CBC, LFT, TSH, Iron Studies, HLA, 399, 999...)"
                   className="w-full pl-10 pr-10 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-300 shadow"
                 />
                 {searchQuery && (
@@ -218,7 +278,7 @@ export default function RateListPage() {
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="w-full py-3 px-3.5 rounded-xl bg-white/95 text-slate-900 text-xs sm:text-sm font-bold focus:outline-none shadow"
                 >
-                  <option value="all">All Categories ({INITIAL_TESTS.length} Tests)</option>
+                  <option value="all">All Risk Areas ({INITIAL_TESTS.length} Tests)</option>
                   {TEST_CATEGORIES.map((c) => (
                     <option key={c.id} value={c.slug}>
                       {c.name}
@@ -227,27 +287,46 @@ export default function RateListPage() {
                 </select>
               </div>
 
-              {/* Type Filter Buttons */}
-              <div className="lg:col-span-3 flex items-center bg-white/10 p-1 rounded-xl gap-1">
-                {[
-                  { id: 'all', label: 'All Rates' },
-                  { id: 'packages', label: 'Packages' },
-                  { id: 'single_tests', label: 'Single Tests' },
-                  { id: 'panels', label: 'Panels' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setTypeFilter(tab.id as any)}
-                    className={`flex-1 py-2 px-2 rounded-lg text-[11px] font-bold transition-colors ${
-                      typeFilter === tab.id
-                        ? 'bg-white text-[#0b3866] shadow'
-                        : 'text-blue-100 hover:bg-white/10'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+              {/* View Mode Switcher */}
+              <div className="lg:col-span-4 flex items-center bg-white/10 p-1 rounded-xl gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewMode('pdf_pages');
+                    setSelectedCategory('all');
+                  }}
+                  className={`flex-1 py-2 px-2.5 rounded-lg text-[11px] font-bold transition-colors flex items-center justify-center gap-1 ${
+                    viewMode === 'pdf_pages' && selectedCategory === 'all'
+                      ? 'bg-white text-[#0b3866] shadow'
+                      : 'text-blue-100 hover:bg-white/10'
+                  }`}
+                >
+                  <ListOrdered className="w-3.5 h-3.5" />
+                  <span>Pages 1–4 Order</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('category')}
+                  className={`flex-1 py-2 px-2.5 rounded-lg text-[11px] font-bold transition-colors flex items-center justify-center gap-1 ${
+                    viewMode === 'category' || selectedCategory !== 'all'
+                      ? 'bg-white text-[#0b3866] shadow'
+                      : 'text-blue-100 hover:bg-white/10'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>By Category</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTypeFilter(typeFilter === 'packages' ? 'all' : 'packages')}
+                  className={`py-2 px-2.5 rounded-lg text-[11px] font-bold transition-colors ${
+                    typeFilter === 'packages'
+                      ? 'bg-amber-400 text-slate-950 shadow'
+                      : 'text-blue-100 hover:bg-white/10'
+                  }`}
+                >
+                  Packages
+                </button>
               </div>
             </div>
 
@@ -260,17 +339,11 @@ export default function RateListPage() {
               >
                 Health Packages ({filteredPackages.length})
               </a>
-              <a
-                href="#tests-rate-list"
-                className="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors"
-              >
-                Diagnostic Tests ({filteredTests.length})
-              </a>
-              {groupedSections.slice(0, 8).map((sec) => (
+              {rateSections.map((sec) => (
                 <a
-                  key={sec.slug}
-                  href={`#cat-${sec.slug}`}
-                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 transition-colors hidden sm:inline-block"
+                  key={sec.key}
+                  href={`#${sec.key}`}
+                  className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors"
                 >
                   {sec.title}
                 </a>
@@ -279,14 +352,14 @@ export default function RateListPage() {
           </div>
         </div>
 
-        {/* SECTION 1: SEPARATE RATE LIST FOR ALL HEALTH PACKAGES */}
+        {/* SECTION 1: HEALTH CHECK-UP PACKAGES RATE LIST */}
         {filteredPackages.length > 0 && (
           <section id="packages-rate-list" className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="p-5 sm:p-6 bg-gradient-to-r from-blue-50 to-cyan-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 text-xs font-extrabold text-[#00a896] uppercase tracking-wider">
                   <PackageCheck className="w-4 h-4" />
-                  <span>Part 1 • Official Preventive Packages Tariff</span>
+                  <span>Part 1 • Preventive Health Check-up Packages Tariff</span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-[#0b3866] mt-0.5">
                   Health Check-up Packages Rate List
@@ -305,12 +378,12 @@ export default function RateListPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-100/80 text-[#0b3866] text-xs font-extrabold uppercase tracking-wider border-b border-slate-200">
-                    <th className="py-3.5 px-4 w-12 text-center">#</th>
+                    <th className="py-3.5 px-4 w-14 text-center">S. No.</th>
                     <th className="py-3.5 px-4 min-w-[220px]">Package Name</th>
                     <th className="py-3.5 px-4 min-w-[260px]">Tests Included &amp; Parameters</th>
                     <th className="py-3.5 px-4">Fasting &amp; Report</th>
-                    <th className="py-3.5 px-4 text-right">MRP Rate</th>
-                    <th className="py-3.5 px-4 text-right">Single Offer Rate</th>
+                    <th className="py-3.5 px-4 text-right">Actual Price</th>
+                    <th className="py-3.5 px-4 text-right">Offer Price</th>
                     <th className="py-3.5 px-4 text-right">Couple (2 Persons)</th>
                     <th className="py-3.5 px-4 text-center print:hidden">Action</th>
                   </tr>
@@ -320,7 +393,7 @@ export default function RateListPage() {
                     const isAdded = addedSlug === pkg.slug;
                     return (
                       <tr key={pkg.id} className="hover:bg-blue-50/40 transition-colors">
-                        <td className="py-4 px-4 text-center font-mono font-bold text-slate-400">
+                        <td className="py-4 px-4 text-center font-mono font-bold text-slate-500">
                           {index + 1}
                         </td>
                         <td className="py-4 px-4">
@@ -412,16 +485,16 @@ export default function RateListPage() {
           </section>
         )}
 
-        {/* SECTION 2: COMPLETE CATEGORY-WISE DIAGNOSTIC TESTS RATE LIST */}
+        {/* SECTION 2: DIAGNOSTIC TESTS OFFICIAL RATE LIST */}
         <section id="tests-rate-list" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-xs font-extrabold text-[#00a896] uppercase tracking-wider flex items-center gap-1.5">
                 <FlaskConical className="w-4 h-4" />
-                Part 2 • Individual &amp; Specialized Clinical Tests Tariff
+                Part 2 • Official Pathology Test Tariff Schedule
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-[#0b3866] mt-0.5">
-                Pathology Tests Rate List ({filteredTests.length} Investigations)
+                Diagnostic Tests Rate List ({filteredTests.length} Investigations)
               </h2>
             </div>
 
@@ -440,7 +513,7 @@ export default function RateListPage() {
             ) : null}
           </div>
 
-          {groupedSections.length === 0 && filteredPackages.length === 0 ? (
+          {rateSections.length === 0 && filteredPackages.length === 0 ? (
             <div className="bg-white rounded-3xl p-12 text-center border border-slate-200">
               <FileSpreadsheet className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-lg font-bold text-slate-800">No Matching Tests or Packages</h3>
@@ -469,67 +542,69 @@ export default function RateListPage() {
             </div>
           ) : (
             <div className="space-y-6">
-              {groupedSections.map((section) => (
+              {rateSections.map((section) => (
                 <div
-                  key={section.slug}
-                  id={`cat-${section.slug}`}
+                  key={section.key}
+                  id={section.key}
                   className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden break-inside-avoid-page"
                 >
-                  <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div className="px-5 py-4 bg-[#0b3866] text-white flex flex-wrap items-center justify-between gap-2 print:bg-slate-100 print:text-slate-900 print:border-b print:border-slate-300">
                     <div>
-                      <h3 className="text-base sm:text-lg font-black text-[#0b3866]">
+                      <h3 className="text-base sm:text-lg font-black tracking-wide">
                         {section.title}
                       </h3>
-                      {section.description && (
-                        <p className="text-[11px] text-slate-500">{section.description}</p>
+                      {section.subtitle && (
+                        <p className="text-[11px] text-cyan-200 print:text-slate-600">{section.subtitle}</p>
                       )}
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#0b3866] text-[11px] font-bold border border-blue-100">
-                      {section.tests.length} Tests
+                    <span className="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold print:bg-slate-200 print:text-slate-900">
+                      {section.rows.length} Tests
                     </span>
                   </div>
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="bg-slate-50/50 text-slate-500 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
-                          <th className="py-2.5 px-4 w-12 text-center">#</th>
-                          <th className="py-2.5 px-4 min-w-[240px]">Investigation / Test Name</th>
+                        <tr className="bg-slate-100 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider border-b border-slate-200">
+                          <th className="py-2.5 px-4 w-16 text-center">S. NO.</th>
+                          <th className="py-2.5 px-4 min-w-[230px]">TEST NAME</th>
                           <th className="py-2.5 px-4">Specimen &amp; Prep</th>
                           <th className="py-2.5 px-4 text-center">Report Time</th>
-                          <th className="py-2.5 px-4 text-right">MRP</th>
-                          <th className="py-2.5 px-4 text-right">Offer Rate</th>
+                          <th className="py-2.5 px-4 text-right">MRP (₹)</th>
                           <th className="py-2.5 px-4 text-center print:hidden">Book</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 text-xs">
-                        {section.tests.map((test, idx) => {
-                          const offer = test.discountedPrice ?? test.price;
-                          const hasDisc = offer < test.price;
+                        {section.rows.map(({ displaySno, test, note }) => {
+                          const rate = test.discountedPrice ?? test.price;
                           const isAdded = addedSlug === test.slug;
 
                           return (
-                            <tr key={test.id} className="hover:bg-slate-50 transition-colors">
-                              <td className="py-3 px-4 text-center font-mono text-slate-400 font-semibold">
-                                {idx + 1}
+                            <tr key={`${section.key}-${displaySno}-${test.id}`} className="hover:bg-blue-50/30 transition-colors">
+                              <td className="py-3 px-4 text-center font-mono text-slate-600 font-bold">
+                                {displaySno}
                               </td>
                               <td className="py-3 px-4">
-                                <div className="flex flex-wrap items-center gap-1.5">
+                                <div className="flex flex-wrap items-center gap-2">
                                   <Link
                                     href={`/tests/${test.slug}`}
-                                    className="font-bold text-slate-900 hover:text-[#0b3866] text-xs sm:text-sm"
+                                    className="font-extrabold text-slate-900 hover:text-[#0b3866] text-xs sm:text-sm"
                                   >
                                     {test.name}
                                   </Link>
-                                  {test.shortCode && (
-                                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold">
-                                      {test.shortCode}
+                                  {test.shortCode && test.shortCode.toLowerCase() !== test.name.toLowerCase() && (
+                                    <span className="text-[11px] text-slate-500 font-medium">
+                                      — {test.shortCode}
+                                    </span>
+                                  )}
+                                  {note && (
+                                    <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold">
+                                      {note}
                                     </span>
                                   )}
                                 </div>
                                 {test.parameters && test.parameters.length > 0 && (
                                   <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
-                                    Includes ({test.parametersCount} {test.parametersCount === 1 ? 'param' : 'params'}):{' '}
                                     {test.parameters.slice(0, 4).join(', ')}
                                     {test.parameters.length > 4 ? '...' : ''}
                                   </div>
@@ -546,7 +621,7 @@ export default function RateListPage() {
                                   }`}
                                 >
                                   {test.fastingRequired
-                                    ? `${test.fastingHours || 10}h Fasting Required`
+                                    ? `${test.fastingHours || 10}h Fasting`
                                     : 'No Fasting'}
                                 </span>
                               </td>
@@ -556,24 +631,16 @@ export default function RateListPage() {
                                   {test.reportDeliveryHours} hrs
                                 </span>
                               </td>
-                              <td className="py-3 px-4 text-right text-slate-400 line-through whitespace-nowrap">
-                                {hasDisc ? `₹${test.price.toLocaleString('en-IN')}` : '—'}
-                              </td>
                               <td className="py-3 px-4 text-right whitespace-nowrap">
                                 <span className="text-sm sm:text-base font-black text-[#0b3866]">
-                                  ₹{offer.toLocaleString('en-IN')}
+                                  ₹{rate.toLocaleString('en-IN')}/-
                                 </span>
-                                {hasDisc && (
-                                  <span className="block text-[10px] font-bold text-emerald-600">
-                                    Save ₹{test.price - offer}
-                                  </span>
-                                )}
                               </td>
                               <td className="py-3 px-4 print:hidden">
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     type="button"
-                                    onClick={() => handleAdd('test', test.id, test.slug, test.name, offer)}
+                                    onClick={() => handleAdd('test', test.id, test.slug, test.name, rate)}
                                     className={`p-1.5 rounded-lg border text-xs font-bold transition-colors ${
                                       isAdded
                                         ? 'bg-emerald-600 text-white border-emerald-600'
@@ -591,7 +658,7 @@ export default function RateListPage() {
                                         id: test.id,
                                         slug: test.slug,
                                         name: test.name,
-                                        price: offer,
+                                        price: rate,
                                       })
                                     }
                                     className="px-2.5 py-1.5 bg-[#00a896] hover:bg-[#008f80] text-white text-[11px] font-bold rounded-lg transition-colors whitespace-nowrap"
@@ -616,13 +683,13 @@ export default function RateListPage() {
         <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 print:bg-slate-50 print:text-slate-900 print:border print:border-slate-300">
           <div className="space-y-1 text-xs">
             <div className="font-black text-base text-cyan-300 print:text-[#0b3866]">
-              Sangam Diagnostics — Delhi &amp; Greater Noida
+              Sangam Diagnostics — Accuracy | Clarity | Reliable Results
             </div>
             <div>
               <strong>Central Lab:</strong> Gali No. 3, New Chandrawal, Near Kamla Nagar Market, Delhi - 110007 | Tel: <strong>7982348151</strong>
             </div>
             <div>
-              <strong>Greater Noida Hub:</strong> Shop No: 02, Paramount Golf Forest Main Market, Zeta 1 | Incharge: <strong>Aryan Saini (8796645850)</strong>
+              <strong>Greater Noida Hub:</strong> PF - 02 (Shop No. 2), Paramount Golf Forest Main Market, Zeta 1 | Incharge: <strong>Aryan Saini (8796645850)</strong>
             </div>
           </div>
 

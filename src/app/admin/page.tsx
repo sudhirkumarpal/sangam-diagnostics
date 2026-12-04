@@ -1113,7 +1113,7 @@ export default function AdminDashboardPage() {
                     <div className="pt-3 border-t border-slate-700/80 flex items-center justify-between gap-2">
                       <button
                         onClick={() => {
-                          const msg = `Namaste ${lead.patientName}, this is Sangam Diagnostics (Paramount Golf Forest). We offer 100% Free Doorstep Home Sample Collection with same-day reports. View offer: https://sangamdiagnostics.in/packages/basic-health-package`;
+                          const msg = `Namaste ${lead.patientName}, this is Sangam Diagnostics (Paramount Golf Forest). We offer 100% Free Doorstep Home Sample Collection with same-day reports. View offer: https://www.sangamdiagnostics.com/packages/basic-health-package`;
                           window.open(
                             `https://wa.me/91${lead.mobile}?text=${encodeURIComponent(msg)}`,
                             '_blank'

@@ -125,11 +125,11 @@ function getInitialDatabase(): DatabaseSchema {
                 type: 'test',
                 itemId: 'test-cbc-esr',
                 slug: 'cbc-and-esr',
-                name: 'Complete Blood Count (CBC) with ESR',
+                name: 'CBC',
                 originalPrescriptionText: 'Complete Blood Count (CBC)',
                 matchStatus: 'auto_matched',
                 confidence: 0.96,
-                price: 350,
+                price: 300,
                 quantity: 1,
                 isProvisional: false,
               },
@@ -142,28 +142,28 @@ function getInitialDatabase(): DatabaseSchema {
                 originalPrescriptionText: 'Lipid Profile',
                 matchStatus: 'auto_matched',
                 confidence: 0.96,
-                price: 500,
+                price: 399,
                 quantity: 1,
                 isProvisional: false,
               },
               {
                 id: 'qi-3',
                 type: 'test',
-                itemId: 'test-sugar-fasting',
-                slug: 'sugar-fasting',
-                name: 'Blood Sugar Fasting (Glucose)',
-                originalPrescriptionText: 'Blood Sugar Fasting',
+                itemId: 'test-hba1c',
+                slug: 'hba1c-glycated-hemoglobin',
+                name: 'HBA1C',
+                originalPrescriptionText: 'HbA1c',
                 matchStatus: 'auto_matched',
                 confidence: 0.95,
-                price: 100,
+                price: 299,
                 quantity: 1,
                 isProvisional: false,
               },
             ],
-            subtotal: 950,
+            subtotal: 998,
             discount: 0,
             collectionFee: 0,
-            totalAmount: 950,
+            totalAmount: 998,
           },
         ],
         items: [
@@ -172,11 +172,11 @@ function getInitialDatabase(): DatabaseSchema {
             type: 'test',
             itemId: 'test-cbc-esr',
             slug: 'cbc-and-esr',
-            name: 'Complete Blood Count (CBC) with ESR',
+            name: 'CBC',
             originalPrescriptionText: 'Complete Blood Count (CBC)',
             matchStatus: 'auto_matched',
             confidence: 0.96,
-            price: 350,
+            price: 300,
             quantity: 1,
             isProvisional: false,
           },
@@ -189,28 +189,28 @@ function getInitialDatabase(): DatabaseSchema {
             originalPrescriptionText: 'Lipid Profile',
             matchStatus: 'auto_matched',
             confidence: 0.96,
-            price: 500,
+            price: 399,
             quantity: 1,
             isProvisional: false,
           },
           {
             id: 'qi-3',
             type: 'test',
-            itemId: 'test-sugar-fasting',
-            slug: 'sugar-fasting',
-            name: 'Blood Sugar Fasting (Glucose)',
-            originalPrescriptionText: 'Blood Sugar Fasting',
+            itemId: 'test-hba1c',
+            slug: 'hba1c-glycated-hemoglobin',
+            name: 'HBA1C',
+            originalPrescriptionText: 'HbA1c',
             matchStatus: 'auto_matched',
             confidence: 0.95,
-            price: 100,
+            price: 299,
             quantity: 1,
             isProvisional: false,
           },
         ],
-        subtotal: 950,
+        subtotal: 998,
         discount: 0,
         collectionFee: 0,
-        totalAmount: 950,
+        totalAmount: 998,
         isProvisional: false,
         requiresStaffReview: false,
         hasUnavailableItems: false,
@@ -241,12 +241,12 @@ function getInitialDatabase(): DatabaseSchema {
                 id: 'qi-4',
                 type: 'test',
                 itemId: 'test-thyroid-profile',
-                slug: 'thyroid-profile',
-                name: 'Thyroid Profile (T3, T4, TSH)',
+                slug: 'thyroid-profile-total',
+                name: 'Thyroid Profile',
                 originalPrescriptionText: 'Thyroid Profile',
                 matchStatus: 'auto_matched',
                 confidence: 0.95,
-                price: 450,
+                price: 399,
                 quantity: 1,
                 isProvisional: false,
               },
@@ -263,10 +263,10 @@ function getInitialDatabase(): DatabaseSchema {
                 notes: 'Pathologist review required to verify doctor handwriting.',
               },
             ],
-            subtotal: 450,
+            subtotal: 399,
             discount: 0,
             collectionFee: 100,
-            totalAmount: 550,
+            totalAmount: 499,
           },
         ],
         items: [
@@ -274,12 +274,12 @@ function getInitialDatabase(): DatabaseSchema {
             id: 'qi-4',
             type: 'test',
             itemId: 'test-thyroid-profile',
-            slug: 'thyroid-profile',
-            name: 'Thyroid Profile (T3, T4, TSH)',
+            slug: 'thyroid-profile-total',
+            name: 'Thyroid Profile',
             originalPrescriptionText: 'Thyroid Profile',
             matchStatus: 'auto_matched',
             confidence: 0.95,
-            price: 450,
+            price: 399,
             quantity: 1,
             isProvisional: false,
           },
@@ -296,10 +296,10 @@ function getInitialDatabase(): DatabaseSchema {
             notes: 'Pathologist review required to verify doctor handwriting.',
           },
         ],
-        subtotal: 450,
+        subtotal: 399,
         discount: 0,
         collectionFee: 100,
-        totalAmount: 550,
+        totalAmount: 499,
         isProvisional: true,
         requiresStaffReview: true,
         hasUnavailableItems: false,
@@ -336,8 +336,12 @@ export function getDatabase(): DatabaseSchema {
       memoryDb = JSON.parse(data);
       if (memoryDb) {
         if (!memoryDb.prescriptions) memoryDb.prescriptions = [];
-        // Sync catalogue if code incorporates new tests or updated packages
-        if (!memoryDb.tests || memoryDb.tests.length !== INITIAL_TESTS.length) {
+        // Sync catalogue if code incorporates new tests or official PDF rate list updates
+        if (
+          !memoryDb.tests ||
+          memoryDb.tests.length !== INITIAL_TESTS.length ||
+          !memoryDb.tests.some((t) => t.rateListPage === 4)
+        ) {
           memoryDb.tests = [...INITIAL_TESTS];
         }
         if (!memoryDb.packages || memoryDb.packages.length !== INITIAL_PACKAGES.length) {
@@ -1352,7 +1356,7 @@ export function dispatchAutomatedReportDelivery(
   const rep = db.reports.find((r) => r.id === reportId);
   if (!rep) return false;
 
-  const downloadLink = `https://sangamdiagnostics.in/reports?token=${rep.downloadToken}`;
+  const downloadLink = `https://www.sangamdiagnostics.com/reports?token=${rep.downloadToken}`;
 
   if (channel === 'whatsapp' || channel === 'all') {
     addAutomationLog({

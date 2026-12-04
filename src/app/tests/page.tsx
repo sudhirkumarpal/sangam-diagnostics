@@ -150,12 +150,15 @@ function TestsCatalogueContent() {
     return INITIAL_TESTS.filter((test) => {
       const q = search.trim().toLowerCase();
       if (q) {
-        const matchName = test.name.toLowerCase().includes(q);
-        const matchShort = test.shortCode?.toLowerCase().includes(q);
-        const matchCat = test.categoryLabel.toLowerCase().includes(q) || test.category.toLowerCase().includes(q);
-        const matchDesc = test.description.toLowerCase().includes(q);
-        const matchSig = test.clinicalSignificance.toLowerCase().includes(q);
-        const matchParams = test.parameters.some((p) => p.toLowerCase().includes(q));
+        const norm = (val: string) =>
+          val.toLowerCase().replace(/β/g, 'beta').replace(/[-\s]+/g, ' ').trim();
+        const normQ = norm(q);
+        const matchName = norm(test.name).includes(normQ);
+        const matchShort = test.shortCode ? norm(test.shortCode).includes(normQ) : false;
+        const matchCat = norm(test.categoryLabel).includes(normQ) || norm(test.category).includes(normQ);
+        const matchDesc = norm(test.description).includes(normQ);
+        const matchSig = norm(test.clinicalSignificance).includes(normQ);
+        const matchParams = test.parameters.some((p) => norm(p).includes(normQ));
         const currentPrice = test.discountedPrice ?? test.price;
         const matchPrice =
           currentPrice.toString().includes(q) ||
@@ -278,7 +281,7 @@ function TestsCatalogueContent() {
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search for Test/Package( KFT, Full Body, Thyroid, Sugar, Dengue, CBC, Calcium, ₹199, ₹299 etc.)"
+                  placeholder="Search for Test (CBC, LFT, KFT, Thyroid, HBA1C, Vitamin D3, Iron Studies, ₹299, ₹399...)"
                   className="w-full py-4 pl-3 pr-10 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none"
                 />
                 {search && (
@@ -302,13 +305,13 @@ function TestsCatalogueContent() {
                 'Lipid Profile',
                 'KFT',
                 'LFT',
-                'HbA1c',
-                'Vitamin D',
-                'Vitamin B12',
+                'HBA1C',
+                'Vitamin D3',
+                'Iron Studies',
                 'Dengue',
-                'Urine Routine',
-                'Beta HCG',
-                'Calcium',
+                'Urine Culture',
+                'RA Factor',
+                'Uric Acid',
               ].map((term) => (
                 <button
                   key={term}

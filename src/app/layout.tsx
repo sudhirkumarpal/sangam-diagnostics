@@ -21,9 +21,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Sangam Diagnostics | Accuracy | Clarity | Reliable Results',
   description:
-    'NABL Accredited Diagnostic Laboratory (Certificate MC-7078). Book Basic Health Package at ₹999, Platinum Health Package at ₹1,499, Cardiac Health Profile & Hair Fall Screening at ₹2,499 & 135+ diagnostic tests. Free home sample collection in Delhi, Greater Noida, and NCR. Call 7982348151.',
+    'NABL Accredited Diagnostic Laboratory (Certificate MC-7078). Book Basic Health Package at ₹999, Platinum Health Package at ₹1,499, Cardiac Health Profile & Hair Fall Screening at ₹2,499, plus complete Rate List for 98+ diagnostic tests. Free home sample collection in Delhi, Greater Noida, and NCR. Call 8796645850 / 7982348151.',
   keywords: [
     'Sangam Diagnostics',
+    'www.sangamdiagnostics.com',
     'blood test at home',
     'basic health package 999',
     'full body checkup delhi',
@@ -35,16 +36,16 @@ export const metadata: Metadata = {
     'LFT KFT test',
   ],
   authors: [{ name: 'Sangam Diagnostics' }],
-  metadataBase: new URL('https://sangamdiagnostics.in'),
+  metadataBase: new URL('https://www.sangamdiagnostics.com'),
   openGraph: {
     title: 'Sangam Diagnostics — Stay Healthy, Stay Ahead',
     description:
       'NABL Accredited Laboratory (MC-7078). Comprehensive Basic Health Package at ₹999 with 9 core test categories. Free Home Sample Collection. Fast 12-14 hr report turnaround.',
-    url: 'https://sangamdiagnostics.in',
+    url: 'https://www.sangamdiagnostics.com',
     siteName: 'Sangam Diagnostics',
     images: [
       {
-        url: '/images/basic-health-package-poster.jpeg',
+        url: '/images/basic-health-package-official.jpg',
         width: 1200,
         height: 630,
         alt: 'Sangam Diagnostics Basic Health Package Offer ₹999',
