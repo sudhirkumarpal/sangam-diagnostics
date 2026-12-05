@@ -16,9 +16,7 @@ const SLUG_ALIASES: Record<string, string> = {
 };
 
 export function generateStaticParams() {
-  const primary = INITIAL_PACKAGES.map((p) => ({ slug: p.slug }));
-  const aliases = Object.keys(SLUG_ALIASES).map((slug) => ({ slug }));
-  return [...primary, ...aliases];
+  return INITIAL_PACKAGES.map((p) => ({ slug: p.slug }));
 }
 
 export default async function PackageDetailPage({

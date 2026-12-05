@@ -30,7 +30,7 @@ const LEGACY_TEST_SLUG_ALIASES: Record<string, string> = {
 };
 
 export function generateStaticParams() {
-  return INITIAL_TESTS.map((t) => ({ slug: t.slug }));
+  return INITIAL_TESTS.slice(0, 6).map((t) => ({ slug: t.slug }));
 }
 
 export default async function TestDetailPage({

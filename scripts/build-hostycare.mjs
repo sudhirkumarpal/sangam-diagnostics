@@ -26,6 +26,20 @@ function copyRecursive(src, dest) {
   fs.cpSync(src, dest, { recursive: true, force: true });
 }
 
+function pruneBuildMetadata(dir) {
+  let removed = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      removed += pruneBuildMetadata(fullPath);
+    } else if (entry.name.endsWith('.map') || entry.name.endsWith('.nft.json')) {
+      fs.rmSync(fullPath, { force: true });
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
 function main() {
   ensureExists(STANDALONE_DIR, '.next/standalone build output');
   ensureExists(path.join(STANDALONE_DIR, 'server.js'), 'standalone server.js');
@@ -42,6 +56,7 @@ function main() {
   // 2. Copy static chunks and public assets required by standalone server
   copyRecursive(STATIC_DIR, path.join(OUT_DIR, '.next', 'static'));
   copyRecursive(PUBLIC_DIR, path.join(OUT_DIR, 'public'));
+  const prunedCount = pruneBuildMetadata(path.join(OUT_DIR, '.next'));
 
   // 3. Ensure .data seed database is included cleanly
   if (fs.existsSync(DATA_DIR)) {
@@ -81,7 +96,9 @@ function main() {
     'utf8'
   );
 
-  console.log(`Hostycare Node.js deploy bundle ready at: ${OUT_DIR}`);
+  console.log(
+    `Hostycare Node.js deploy bundle ready at: ${OUT_DIR} (pruned ${prunedCount} .map/.nft.json files)`
+  );
 }
 
 main();
